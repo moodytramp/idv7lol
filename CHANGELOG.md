@@ -12,6 +12,10 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Halo**, a minimalist theme: a slim glowing rev arc over a large speed, the gear in a small pill,
+  oil, coolant, boost and driving mode as plain text, and the clock, range and outside temperature
+  below. Night, Sport and Eco palettes, four arc colours. In the Studio's templates; not one of the
+  themes the car app carries (tested locally, not tried on a car).
 - **Dual Glass**, a theme in the style of phone-driven full-width clusters: a map window between
   two large glass dials, with a column of cards at each edge: range, consumption and odometer left,
   boost, oil and coolant right. The rev dial is centred on the car's own gear display, which covers
