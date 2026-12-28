@@ -870,27 +870,6 @@
       }
     },
     {
-      "id": "clock",
-      "name": "Clock",
-      "type": "clock",
-      "x": 572,
-      "y": 592,
-      "width": 120,
-      "height": 38,
-      "props": {
-        "format": "24h",
-        "showSeconds": false,
-        "showSuffix": false,
-        "style": {
-          "size": 32,
-          "weight": "medium",
-          "color": "$outside",
-          "align": "center",
-          "baseline": "middle"
-        }
-      }
-    },
-    {
       "id": "outside",
       "name": "Outside temperature",
       "type": "text",
