@@ -211,9 +211,9 @@
       "name": "Map window",
       "type": "map",
       "x": 620,
-      "y": 200,
+      "y": 153,
       "width": 680,
-      "height": 400,
+      "height": 410,
       "props": {
         "fill": "$surface",
         "radius": 32,
@@ -228,7 +228,7 @@
       "name": "Clock",
       "type": "clock",
       "x": 644,
-      "y": 150,
+      "y": 577,
       "width": 200,
       "height": 42,
       "props": {
@@ -249,7 +249,7 @@
       "name": "Outside temperature",
       "type": "text",
       "x": 1076,
-      "y": 150,
+      "y": 577,
       "width": 200,
       "height": 42,
       "binding": {
@@ -727,9 +727,9 @@
       "name": "Range card",
       "type": "rect",
       "x": 16,
-      "y": 268,
+      "y": 209,
       "width": 136,
-      "height": 102,
+      "height": 92,
       "props": {
         "fill": "$surface",
         "radius": 24
@@ -740,9 +740,9 @@
       "name": "Range",
       "type": "value.digital",
       "x": 16,
-      "y": 268,
+      "y": 209,
       "width": 136,
-      "height": 86,
+      "height": 78,
       "binding": {
         "signal": "vehicle.range",
         "smoothing": 0.3
@@ -776,17 +776,17 @@
         },
         "zones": [],
         "radius": 24,
-        "padding": 14
+        "padding": 12
       }
     },
     {
       "id": "card-range-bar",
       "name": "Range bar",
       "type": "gauge.bar",
-      "x": 30,
-      "y": 346,
-      "width": 108,
-      "height": 12,
+      "x": 28,
+      "y": 281,
+      "width": 112,
+      "height": 10,
       "binding": {
         "signal": "fuel.level",
         "min": 0,
@@ -827,8 +827,8 @@
       "id": "fuel-icon",
       "name": "Fuel icon",
       "type": "telltale",
-      "x": 114,
-      "y": 278,
+      "x": 116,
+      "y": 218,
       "width": 24,
       "height": 24,
       "binding": {
@@ -846,9 +846,9 @@
       "name": "Consumption",
       "type": "value.digital",
       "x": 16,
-      "y": 383,
+      "y": 312,
       "width": 136,
-      "height": 102,
+      "height": 92,
       "binding": {
         "signal": "fuel.consumption.average",
         "smoothing": 0.3
@@ -883,7 +883,7 @@
         "zones": [],
         "background": "$surface",
         "radius": 24,
-        "padding": 14
+        "padding": 12
       }
     },
     {
@@ -891,9 +891,9 @@
       "name": "Odometer",
       "type": "value.digital",
       "x": 16,
-      "y": 498,
+      "y": 415,
       "width": 136,
-      "height": 102,
+      "height": 92,
       "binding": {
         "signal": "vehicle.odometer",
         "smoothing": 0.3
@@ -928,7 +928,7 @@
         "zones": [],
         "background": "$surface",
         "radius": 24,
-        "padding": 14
+        "padding": 12
       }
     },
     {
@@ -936,9 +936,9 @@
       "name": "Boost card",
       "type": "rect",
       "x": 1768,
-      "y": 268,
+      "y": 209,
       "width": 136,
-      "height": 102,
+      "height": 92,
       "props": {
         "fill": "$surface",
         "radius": 24
@@ -949,9 +949,9 @@
       "name": "Boost",
       "type": "value.digital",
       "x": 1768,
-      "y": 268,
+      "y": 209,
       "width": 136,
-      "height": 86,
+      "height": 78,
       "binding": {
         "signal": "engine.boost",
         "smoothing": 0.3
@@ -985,17 +985,17 @@
         },
         "zones": [],
         "radius": 24,
-        "padding": 14
+        "padding": 12
       }
     },
     {
       "id": "card-boost-bar",
       "name": "Boost bar",
       "type": "gauge.bar",
-      "x": 1782,
-      "y": 346,
-      "width": 108,
-      "height": 12,
+      "x": 1780,
+      "y": 281,
+      "width": 112,
+      "height": 10,
       "binding": {
         "signal": "engine.boost",
         "min": 0,
@@ -1038,9 +1038,9 @@
       "name": "Oil temperature",
       "type": "value.digital",
       "x": 1768,
-      "y": 383,
+      "y": 312,
       "width": 136,
-      "height": 102,
+      "height": 92,
       "binding": {
         "signal": "engine.oil.temp",
         "smoothing": 0.3
@@ -1081,7 +1081,7 @@
         ],
         "background": "$surface",
         "radius": 24,
-        "padding": 14
+        "padding": 12
       }
     },
     {
@@ -1089,9 +1089,9 @@
       "name": "Coolant temperature",
       "type": "value.digital",
       "x": 1768,
-      "y": 498,
+      "y": 415,
       "width": 136,
-      "height": 102,
+      "height": 92,
       "binding": {
         "signal": "engine.coolant.temp",
         "smoothing": 0.3
@@ -1132,7 +1132,7 @@
         ],
         "background": "$surface",
         "radius": 24,
-        "padding": 14
+        "padding": 12
       }
     }
   ],
