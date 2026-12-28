@@ -16,9 +16,10 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
   right, whose needles follow the edge, with small fuel and oil gauges beside them. Frames, ticks and
   numbers are two pictures over plain needles, so it has few layers; its scales stay in km/h and °C.
   In the Studio's templates; not one of the themes the car app carries (tested locally, not tried on a car).
-- Tifosi's and Boxer's dials have depth: polished rims, sunken brushed faces, hubs, a needle shadow and a
-  reflection on the glass, as pictures over the coloured faces. Boxer's scales are part of them, so they
-  stay in km/h and °C (tested locally, not tried on a car).
+- Tifosi's and Boxer's dials have depth: polished rims, sunken brushed faces, a needle shadow and a
+  reflection on the glass, as pictures over the coloured faces. Tifosi's needle tapers to a fine tip, Boxer's
+  are slim blades, both on large plain black caps. Boxer's scales are part of the pictures, so they stay in
+  km/h and °C (tested locally, not tried on a car).
 - **Tifosi**, in the style of Italian sports cars: a big coloured rev counter in the middle (yellow,
   red in Sport, white in Eco Pro) between two dark rings, the speed on the left and the gear on the
   right. In the Studio's templates; not one of the themes the car app carries (tested locally, not
