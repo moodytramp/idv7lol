@@ -136,6 +136,11 @@ Status tab says "Themes cannot be saved" while it lasts; before that it was the 
 error. If it stays after a restart, uninstall idv7lol in the MGU Store and install it again. This
 cause is worked out from the code and one report, not confirmed in a car.
 
+**"Turned off: the renderer stopped".** The app lost its connection to cluster-render within 10 s of a
+layout changing on the cluster (car app 0.2.39 and later; before, the page said "Renderer not
+connected"). Show is off and stays off. Don't try the theme again: photograph Settings > QR log
+and open an issue.
+
 **The layout and a HUD app no longer show at the same time.** The cluster refused the panel's own
 scene id, so the panel fell back to the HUD's and the two can't show together. Since
 cluster-render 0.5.12 that lasts only until the service restarts (restart the head unit); there is

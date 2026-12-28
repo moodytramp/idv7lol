@@ -44,8 +44,13 @@ const ANGLE_EPS = 0.05;
 // Wanted this long without a break before the layout goes up: services come up one by one at
 // start, and a layout put up at the first moment went up and down (another cluster project, on cars).
 const SETTLE_MS = 1200;
-/** How long apart a layout's new shaders go to the display (ClusterEngine, stageMs). */
+/** How long apart a layout's stages go to the display (ClusterEngine, stageMs). */
 const STAGE_MS = 250;
+/**
+ * The most pieces one stage makes. Most of a layout is texts, all of one shader: by shader alone a
+ * theme's 28 texts went up together, each a layer of its own for the KOMBI to set up.
+ */
+const STAGE_PIECES = 4;
 /** A display not even asked to show the layout after this long gets the next stage anyway. */
 const STAGE_IDLE_MS = 3000;
 // A flashing alert's blink: this long shown, this long hidden (the Studio's alertRenderer too).
@@ -260,15 +265,17 @@ class ClusterEngine {
     // so services coming up one by one at start don't put it up and down.
     this.settleMs = opts.settleMs || 0;
     this.wantSince = null;
-    // How long apart the layout's new shaders go to the display (the car app: STAGE_MS), 0: all at
-    // once. The KOMBI compiles each new one inside its render loop and restarts when one pass of it
-    // takes 1.2 s; cluster-render spreads them only past its burst of 16, more than a theme has.
+    // How long apart the layout's stages go to the display (the car app: STAGE_MS), 0: all at once. A
+    // stage is up to STAGE_PIECES pieces of one shader. The KOMBI compiles each new shader inside its
+    // render loop and restarts when one pass of it takes 1.2 s; cluster-render spreads them only past
+    // its burst of 16, more than a theme has.
     this.stageMs = opts.stageMs || 0;
     this.waiting = []; // pieces not made yet: { i, make }, in the order they go
     this.sent = {}; // the shaders the display has had since its service came up
     this.stagedAt = null; // when the last new shader went, or the display took the first
     this.changedAt = null; // when the layout last changed on the display
-    // The display service went away with the layout on it: onLoss(ms since it last changed).
+    // The display service, or the connection to the renderer, went away with the layout on it:
+    // onLoss(ms since it last changed, 'display' or 'renderer').
     this.onLoss = opts.onLoss || (() => {});
     this.lost = false;
     this.lastHold = null;
@@ -310,13 +317,20 @@ class ClusterEngine {
         this.sent = {};
         if (was && this.shown) {
           this.lost = true;
-          this.onLoss(this.now() - this.changedAt);
+          this.onLoss(this.now() - this.changedAt, 'display');
         }
       }
     });
     // Another renderer, or the same one started again: what the display has is not known.
+    // With the layout up, whatever state the panel had come to, that is a loss like the display's:
+    // the renderer may have stopped on what it was just sent, and the client would send it again.
     this.cr.on('disconnected', () => {
       this.sent = {};
+      this.targetState = '';
+      if (this.shown) {
+        this.lost = true;
+        this.onLoss(this.now() - this.changedAt, 'renderer');
+      }
     });
     this.cr.on('layer', (ref, state, reason) => {
       this.layerStates[ref] = state + (reason ? ' ' + reason : '');
@@ -696,19 +710,22 @@ class ClusterEngine {
       this._startAnimations(st);
       return st;
     };
-    // With stages, only the pieces whose shader the display has had, and the lowest piece's, are
-    // made now; the others wait for it to show them (_stage).
+    // With stages, only the lowest piece and a few more whose shader the display has had are made
+    // now; the others wait for it to show them (_stage).
     this.waiting = [];
     this.stagedAt = this._onDisplay() ? this.now() : null;
     this.changedAt = this.now();
+    let first = null;
+    let room = STAGE_PIECES - 1;
     if (this.stageMs && theme.pieces.length) {
       // one that is always drawn, or the display is never asked for the layout
       const always = theme.pieces.filter((p) => !p.visibleWhen && !p.alert);
-      const lowest = (always.length ? always : theme.pieces).reduce((a, b) => (b.z < a.z ? b : a));
-      this.sent[theme.shaders[lowest.shader]] = true;
+      first = (always.length ? always : theme.pieces).reduce((a, b) => (b.z < a.z ? b : a));
+      this.sent[theme.shaders[first.shader]] = true;
     }
     this.pieces = theme.pieces.map((piece, i) => {
-      if (!this.stageMs || this.sent[theme.shaders[piece.shader]]) return make(piece, pal);
+      if (!this.stageMs || piece === first) return make(piece, pal);
+      if (this.sent[theme.shaders[piece.shader]] && room-- > 0) return make(piece, pal);
       this.waiting.push({ i, piece, make });
       return { piece, ref: 0, anims: [], visible: true };
     });
@@ -803,7 +820,7 @@ class ClusterEngine {
     );
   }
 
-  /** The pieces of one more shader, once the display has shown the ones before for stageMs. */
+  /** The next few pieces, all of one shader, once the display has shown the ones before for stageMs. */
   _stage(now) {
     if (!this.waiting.length) return;
     if (!this._onDisplay()) {
@@ -816,8 +833,8 @@ class ClusterEngine {
     const shaders = this.theme.shaders;
     const fs = shaders[this.waiting[0].piece.shader];
     const pal = this.palette();
-    const next = this.waiting.filter((w) => shaders[w.piece.shader] === fs);
-    this.waiting = this.waiting.filter((w) => shaders[w.piece.shader] !== fs);
+    const next = this.waiting.filter((w) => shaders[w.piece.shader] === fs).slice(0, STAGE_PIECES);
+    this.waiting = this.waiting.filter((w) => next.indexOf(w) < 0);
     this.sent[fs] = true;
     this.stagedAt = now;
     this.changedAt = now;

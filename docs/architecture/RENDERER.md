@@ -140,7 +140,9 @@ below needs 0.8.2. What the releases up to 0.6.9 fixed, which is why that was th
   once (`shader_burst`), while a bundled theme has 3 to 10. So the app itself turns **Show** off at the
   first display loss within 10 s of a change on the display (`display_guard.js`), for good until the
   driver presses it parked, and makes its layers one new shader at a time (`stageMs` in `engine.js`),
-  each after the panel's state says `shown`. Not tested in a vehicle.
+  each after the panel's state says `shown`. Since 0.2.39 a stage is at most four pieces
+  (`STAGE_PIECES`), as a theme's texts share one shader, and losing the connection to the service
+  counts like a display loss. Not tested in a vehicle.
 
 Reported elsewhere, cause unknown: james10424/idrive7-custom logged the cluster leaving the car's
 network during a drive (once 7 min 44 s in) and staying without app layers until it restarted.

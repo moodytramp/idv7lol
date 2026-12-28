@@ -6,11 +6,12 @@ interface Trip {
   theme: string;
   at: number;
   ms: number | null;
+  what: string;
 }
 const { DisplayGuard, WINDOW_MS } = require('./display_guard.js') as {
   DisplayGuard: new (s: object) => {
     trip(): Trip | null;
-    lost(ms: number, hold: string | null, theme: string, now: number): boolean;
+    lost(ms: number, hold: string | null, theme: string, now: number, what?: string): boolean;
     quarantined(theme: string, now: number): void;
     clear(): void;
   };
@@ -34,9 +35,20 @@ describe('display guard (issue #30)', () => {
     expect(new DisplayGuard(s).lost(2530, null, 'Modern', 1000)).toBe(true);
     expect(s.values.show).toBe('off');
     const next = new DisplayGuard(s);
-    expect(next.trip()).toEqual({ theme: 'Modern', at: 1000, ms: 2530 });
+    expect(next.trip()).toEqual({ theme: 'Modern', at: 1000, ms: 2530, what: 'display' });
     next.clear();
     expect(next.trip()).toBeNull();
+  });
+
+  it('keeps that it was the connection to the renderer that went', () => {
+    const s = saved({ show: 'off' });
+    expect(new DisplayGuard(s).lost(900, null, 'Modern', 7, 'renderer')).toBe(true);
+    expect(new DisplayGuard(s).trip()).toEqual({
+      theme: 'Modern',
+      at: 7,
+      ms: 900,
+      what: 'renderer',
+    });
   });
 
   it('leaves Show alone when the car switches on or off, or long after the layout changed', () => {
@@ -55,6 +67,6 @@ describe('display guard (issue #30)', () => {
     expect(guard.trip()).toBeNull();
     guard.quarantined('Modern', 5);
     expect(s.values.show).toBe('off');
-    expect(guard.trip()).toEqual({ theme: 'Modern', at: 5, ms: null });
+    expect(guard.trip()).toEqual({ theme: 'Modern', at: 5, ms: null, what: 'display' });
   });
 });

@@ -40,6 +40,15 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Fixed
 
+- Car app 0.2.39: a layout goes up at most four pieces at a time. The stages of 0.2.38 went by shader,
+  so all of a theme's texts, 10 to 30 layers in the bundled ones, still went up in one stage. A driver
+  who tried Modern saw its rev bar for about 2 s, then the cluster went black and came back as BMW's.
+  Their app version and log aren't known yet, so that this stage is the cause is a guess. A bundled
+  theme now takes 2 to 4 s to go up (tested locally, not tried on a car).
+- Car app 0.2.39: losing the connection to cluster-render within 10 s of a change on the cluster ends a
+  trial (**Try 10 s**) and turns Show off, as a cluster restart does; the page says "Turned off: the
+  renderer stopped". Before, the layout went to the renderer again as soon as it was back. The
+  renderer's quarantine ends a trial too (tested locally, not tried on a car).
 - Car app 0.2.38: a cluster that restarts with a layout on it no longer gets the layout again at every
   start (issue #30, a G20 M340i: the cluster and the HUD went dark until the app was removed). Its log
   shows the display service going away 2.5 s after the layout reached it, twice, on a start where the

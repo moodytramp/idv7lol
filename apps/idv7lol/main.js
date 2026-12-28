@@ -223,10 +223,15 @@ mgu.run({
       hold: vehicle.hold,
       settleMs: SETTLE_MS,
       stageMs: STAGE_MS,
-      onLoss: (ms) => {
-        if (guard.lost(ms, vehicle.hold(), current.theme.name, Date.now()))
+      onLoss: (ms, what) => {
+        if (guard.lost(ms, vehicle.hold(), current.theme.name, Date.now(), what))
           turnedOff(
-            'the cluster restarted ' + Math.round(ms) + ' ms after the layout changed on it',
+            (what === 'renderer'
+              ? 'the connection to cluster-render went'
+              : 'the cluster restarted') +
+              ' ' +
+              Math.round(ms) +
+              ' ms after the layout changed on it',
           );
       },
     });
@@ -239,7 +244,7 @@ mgu.run({
     client.on('quarantine', (reason) => {
       if (!reason) return;
       log.warn('cluster-render keeps the layout off the cluster: ' + reason);
-      if (showing()) {
+      if (showing() || preview.active(Date.now()) !== null) {
         guard.quarantined(current.theme.name, Date.now());
         turnedOff('kept off by the renderer');
       }
