@@ -4,7 +4,7 @@
   "name": "Dual Glass",
   "version": "0.1.0",
   "author": "idv7lol contributors",
-  "description": "A map window in the middle with two glass dials over its sides, speed on the left and revs and gear on the right, and matching rounded cards on both sides, in the style of phone-driven full-width clusters.",
+  "description": "A map window in the middle with two glass dials over its sides, speed on the left and revs and gear on the right, and a column of rounded cards at each edge, in the style of phone-driven full-width clusters.",
   "license": "GPL-3.0-or-later",
   "target": {
     "platform": "idrive7-mgu",
@@ -723,67 +723,69 @@
       }
     },
     {
-      "id": "range-card",
-      "name": "Range widget",
+      "id": "card-range-panel",
+      "name": "Range card",
       "type": "rect",
-      "x": 164,
-      "y": 130,
-      "width": 320,
-      "height": 120,
+      "x": 60,
+      "y": 268,
+      "width": 184,
+      "height": 112,
       "props": {
         "fill": "$surface",
-        "radius": 28
+        "radius": 26
       }
     },
     {
-      "id": "range-label",
-      "name": "Range label",
-      "type": "text",
-      "x": 186,
-      "y": 144,
-      "width": 150,
-      "height": 26,
-      "props": {
-        "text": "Range",
-        "style": {
-          "size": 18,
-          "weight": "medium",
-          "color": "$text-muted",
-          "align": "left",
-          "baseline": "middle"
-        }
-      }
-    },
-    {
-      "id": "range",
+      "id": "card-range",
       "name": "Range",
-      "type": "text",
-      "x": 186,
-      "y": 172,
-      "width": 200,
-      "height": 40,
+      "type": "value.digital",
+      "x": 60,
+      "y": 268,
+      "width": 184,
+      "height": 98,
       "binding": {
-        "signal": "vehicle.range"
+        "signal": "vehicle.range",
+        "smoothing": 0.3
       },
       "props": {
-        "text": "{value} km",
         "format": "0",
-        "style": {
+        "unit": "km",
+        "showUnit": true,
+        "label": "Range",
+        "layout": "inline",
+        "valueStyle": {
           "size": 34,
           "weight": "medium",
           "color": "$text",
           "align": "left",
           "baseline": "middle"
-        }
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "labelStyle": {
+          "size": 18,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "zones": [],
+        "radius": 26,
+        "padding": 18
       }
     },
     {
-      "id": "range-bar",
+      "id": "card-range-bar",
       "name": "Range bar",
       "type": "gauge.bar",
-      "x": 186,
-      "y": 222,
-      "width": 276,
+      "x": 78,
+      "y": 356,
+      "width": 148,
       "height": 12,
       "binding": {
         "signal": "fuel.level",
@@ -825,10 +827,10 @@
       "id": "fuel-icon",
       "name": "Fuel icon",
       "type": "telltale",
-      "x": 428,
-      "y": 146,
-      "width": 34,
-      "height": 34,
+      "x": 198,
+      "y": 282,
+      "width": 28,
+      "height": 28,
       "binding": {
         "signal": "fuel.low"
       },
@@ -840,67 +842,159 @@
       }
     },
     {
-      "id": "boost-card",
-      "name": "Boost widget",
-      "type": "rect",
-      "x": 1436,
-      "y": 130,
-      "width": 320,
-      "height": 120,
-      "props": {
-        "fill": "$surface",
-        "radius": 28
-      }
-    },
-    {
-      "id": "boost-label",
-      "name": "Boost label",
-      "type": "text",
-      "x": 1458,
-      "y": 144,
-      "width": 150,
-      "height": 26,
-      "props": {
-        "text": "Boost",
-        "style": {
-          "size": 18,
-          "weight": "medium",
-          "color": "$text-muted",
-          "align": "left",
-          "baseline": "middle"
-        }
-      }
-    },
-    {
-      "id": "boost",
-      "name": "Boost",
-      "type": "text",
-      "x": 1458,
-      "y": 172,
-      "width": 200,
-      "height": 40,
+      "id": "card-consumption",
+      "name": "Consumption",
+      "type": "value.digital",
+      "x": 60,
+      "y": 393,
+      "width": 184,
+      "height": 112,
       "binding": {
-        "signal": "engine.boost"
+        "signal": "fuel.consumption.average",
+        "smoothing": 0.3
       },
       "props": {
-        "text": "{value} bar",
         "format": "0.0",
-        "style": {
+        "unit": "l_100km",
+        "showUnit": true,
+        "label": "Average",
+        "layout": "inline",
+        "valueStyle": {
           "size": 34,
           "weight": "medium",
           "color": "$text",
           "align": "left",
           "baseline": "middle"
-        }
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "labelStyle": {
+          "size": 18,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "zones": [],
+        "background": "$surface",
+        "radius": 26,
+        "padding": 18
       }
     },
     {
-      "id": "boost-bar",
+      "id": "card-odometer",
+      "name": "Odometer",
+      "type": "value.digital",
+      "x": 60,
+      "y": 518,
+      "width": 184,
+      "height": 112,
+      "binding": {
+        "signal": "vehicle.odometer",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0,0",
+        "unit": "km",
+        "showUnit": true,
+        "label": "Odometer",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 34,
+          "weight": "medium",
+          "color": "$text",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "labelStyle": {
+          "size": 18,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "zones": [],
+        "background": "$surface",
+        "radius": 26,
+        "padding": 18
+      }
+    },
+    {
+      "id": "card-boost-panel",
+      "name": "Boost card",
+      "type": "rect",
+      "x": 1676,
+      "y": 268,
+      "width": 184,
+      "height": 112,
+      "props": {
+        "fill": "$surface",
+        "radius": 26
+      }
+    },
+    {
+      "id": "card-boost",
+      "name": "Boost",
+      "type": "value.digital",
+      "x": 1676,
+      "y": 268,
+      "width": 184,
+      "height": 98,
+      "binding": {
+        "signal": "engine.boost",
+        "smoothing": 0.3
+      },
+      "props": {
+        "format": "0.0",
+        "unit": "bar",
+        "showUnit": true,
+        "label": "Boost",
+        "layout": "inline",
+        "valueStyle": {
+          "size": 34,
+          "weight": "medium",
+          "color": "$text",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "unitStyle": {
+          "size": 18,
+          "weight": "regular",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "labelStyle": {
+          "size": 18,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "left",
+          "baseline": "middle"
+        },
+        "zones": [],
+        "radius": 26,
+        "padding": 18
+      }
+    },
+    {
+      "id": "card-boost-bar",
       "name": "Boost bar",
       "type": "gauge.bar",
-      "x": 1458,
-      "y": 222,
-      "width": 276,
+      "x": 1694,
+      "y": 356,
+      "width": 148,
       "height": 12,
       "binding": {
         "signal": "engine.boost",
@@ -940,103 +1034,13 @@
       }
     },
     {
-      "id": "card-odometer",
-      "name": "Odometer",
-      "type": "value.digital",
-      "x": 60,
-      "y": 470,
-      "width": 204,
-      "height": 160,
-      "binding": {
-        "signal": "vehicle.odometer",
-        "smoothing": 0.3
-      },
-      "props": {
-        "format": "0,0",
-        "unit": "km",
-        "showUnit": true,
-        "label": "Odometer",
-        "layout": "stacked",
-        "valueStyle": {
-          "size": 42,
-          "weight": "medium",
-          "color": "$text",
-          "align": "left",
-          "baseline": "middle"
-        },
-        "unitStyle": {
-          "size": 18,
-          "weight": "regular",
-          "color": "$text-muted",
-          "align": "left",
-          "baseline": "middle"
-        },
-        "labelStyle": {
-          "size": 18,
-          "weight": "medium",
-          "color": "$text-muted",
-          "align": "left",
-          "baseline": "middle"
-        },
-        "zones": [],
-        "background": "$surface",
-        "radius": 28,
-        "padding": 20
-      }
-    },
-    {
-      "id": "card-consumption",
-      "name": "Consumption",
-      "type": "value.digital",
-      "x": 280,
-      "y": 470,
-      "width": 204,
-      "height": 160,
-      "binding": {
-        "signal": "fuel.consumption.average",
-        "smoothing": 0.3
-      },
-      "props": {
-        "format": "0.0",
-        "unit": "l_100km",
-        "showUnit": true,
-        "label": "Average",
-        "layout": "stacked",
-        "valueStyle": {
-          "size": 42,
-          "weight": "medium",
-          "color": "$text",
-          "align": "left",
-          "baseline": "middle"
-        },
-        "unitStyle": {
-          "size": 18,
-          "weight": "regular",
-          "color": "$text-muted",
-          "align": "left",
-          "baseline": "middle"
-        },
-        "labelStyle": {
-          "size": 18,
-          "weight": "medium",
-          "color": "$text-muted",
-          "align": "left",
-          "baseline": "middle"
-        },
-        "zones": [],
-        "background": "$surface",
-        "radius": 28,
-        "padding": 20
-      }
-    },
-    {
       "id": "card-oil",
       "name": "Oil temperature",
       "type": "value.digital",
-      "x": 1436,
-      "y": 470,
-      "width": 204,
-      "height": 160,
+      "x": 1676,
+      "y": 393,
+      "width": 184,
+      "height": 112,
       "binding": {
         "signal": "engine.oil.temp",
         "smoothing": 0.3
@@ -1046,9 +1050,9 @@
         "unit": "celsius",
         "showUnit": true,
         "label": "Oil",
-        "layout": "stacked",
+        "layout": "inline",
         "valueStyle": {
-          "size": 42,
+          "size": 34,
           "weight": "medium",
           "color": "$text",
           "align": "left",
@@ -1076,18 +1080,18 @@
           }
         ],
         "background": "$surface",
-        "radius": 28,
-        "padding": 20
+        "radius": 26,
+        "padding": 18
       }
     },
     {
       "id": "card-coolant",
       "name": "Coolant temperature",
       "type": "value.digital",
-      "x": 1656,
-      "y": 470,
-      "width": 204,
-      "height": 160,
+      "x": 1676,
+      "y": 518,
+      "width": 184,
+      "height": 112,
       "binding": {
         "signal": "engine.coolant.temp",
         "smoothing": 0.3
@@ -1097,9 +1101,9 @@
         "unit": "celsius",
         "showUnit": true,
         "label": "Coolant",
-        "layout": "stacked",
+        "layout": "inline",
         "valueStyle": {
-          "size": 42,
+          "size": 34,
           "weight": "medium",
           "color": "$text",
           "align": "left",
@@ -1127,8 +1131,8 @@
           }
         ],
         "background": "$surface",
-        "radius": 28,
-        "padding": 20
+        "radius": 26,
+        "padding": 18
       }
     }
   ],

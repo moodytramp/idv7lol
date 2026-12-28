@@ -270,7 +270,7 @@ MGU Store removes it completely. This is experimental software: see
   English, Spanish, Russian, Japanese and Simplified Chinese, on the desktop or in the
   [browser](https://www.idv7lol.com/editor/).
 - **Themes to start from.** The newest first: Dual Glass (two glass dials over
-  the sides of a map window in the middle, with matching cards left and right, in the style of phone-driven full-width
+  the sides of a map window in the middle, with a column of cards at each edge, in the style of phone-driven full-width
   clusters), Giallo (a yellow rev counter to 10 in the middle
   with the speed and the gear on two dark panels over it, a map window, tyre pressures and a
   carbon band along the bottom), Lily Pad (a night pond where a tree frog hops in
