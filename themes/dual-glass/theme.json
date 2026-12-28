@@ -227,9 +227,9 @@
       "id": "clock",
       "name": "Clock",
       "type": "clock",
-      "x": 644,
-      "y": 577,
-      "width": 200,
+      "x": 632,
+      "y": 105,
+      "width": 97,
       "height": 42,
       "props": {
         "format": "24h",
@@ -248,9 +248,9 @@
       "id": "outside",
       "name": "Outside temperature",
       "type": "text",
-      "x": 1076,
-      "y": 577,
-      "width": 200,
+      "x": 1191,
+      "y": 105,
+      "width": 97,
       "height": 42,
       "binding": {
         "signal": "environment.outside.temp"
@@ -259,7 +259,7 @@
         "text": "{value} °C",
         "format": "0.0",
         "style": {
-          "size": 28,
+          "size": 26,
           "weight": "medium",
           "color": "$text-muted",
           "align": "right",
