@@ -455,6 +455,139 @@
       }
     },
     {
+      "id": "speed-20",
+      "name": "Speed 20",
+      "type": "text",
+      "x": 593.4,
+      "y": 483.5,
+      "width": 56,
+      "height": 30,
+      "props": {
+        "text": "20",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-60",
+      "name": "Speed 60",
+      "type": "text",
+      "x": 537.3,
+      "y": 462.2,
+      "width": 56,
+      "height": 30,
+      "props": {
+        "text": "60",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-100",
+      "name": "Speed 100",
+      "type": "text",
+      "x": 500.0,
+      "y": 415.3,
+      "width": 56,
+      "height": 30,
+      "props": {
+        "text": "100",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-140",
+      "name": "Speed 140",
+      "type": "text",
+      "x": 492.0,
+      "y": 355.9,
+      "width": 56,
+      "height": 30,
+      "props": {
+        "text": "140",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-180",
+      "name": "Speed 180",
+      "type": "text",
+      "x": 515.5,
+      "y": 300.7,
+      "width": 56,
+      "height": 30,
+      "props": {
+        "text": "180",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-220",
+      "name": "Speed 220",
+      "type": "text",
+      "x": 563.9,
+      "y": 265.3,
+      "width": 56,
+      "height": 30,
+      "props": {
+        "text": "220",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-260",
+      "name": "Speed 260",
+      "type": "text",
+      "x": 623.6,
+      "y": 259.7,
+      "width": 56,
+      "height": 30,
+      "props": {
+        "text": "260",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
       "id": "speed-dial",
       "name": "Speed",
       "type": "gauge.arc",
@@ -465,7 +598,7 @@
       "binding": {
         "signal": "vehicle.speed",
         "min": 0,
-        "max": 300,
+        "max": 260,
         "smoothing": 0.06
       },
       "props": {
@@ -478,8 +611,8 @@
           "show": false
         },
         "ticks": {
-          "major": 6,
-          "minor": 4,
+          "major": 13,
+          "minor": 1,
           "majorLength": 15.98,
           "minorLength": 9.4,
           "majorWidth": 3.7600000000000002,
@@ -488,7 +621,7 @@
           "inset": 14
         },
         "labels": {
-          "show": true,
+          "show": false,
           "every": 1,
           "divisor": 1,
           "format": "0",

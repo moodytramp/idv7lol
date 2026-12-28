@@ -290,7 +290,7 @@
       "binding": {
         "signal": "vehicle.speed",
         "min": 0,
-        "max": 280,
+        "max": 260,
         "smoothing": 0.06
       },
       "props": {
