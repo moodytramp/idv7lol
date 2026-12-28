@@ -12,6 +12,11 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Aura**, a minimal theme in the style of phone-driven full-width clusters: a speed and a rev ring
+  around a map window on a colour wash, with range and fuel, and warnings (engine hot, oil hot, low
+  fuel) that show only when there is one. The rev ring is centred on the car's own gear display.
+  Night, Sport and Eco palettes, four more colours, a black background. In the Studio's templates;
+  not one of the themes the car app carries (tested locally, not tried on a car).
 - **Halo**, a minimalist theme: a slim glowing rev arc over a large speed, the gear in a small pill,
   oil, coolant, boost and driving mode as plain text, and the clock, range and outside temperature
   below. Night, Sport and Eco palettes, four arc colours. In the Studio's templates; not one of the
