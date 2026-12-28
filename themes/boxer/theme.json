@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "id": "boxer",
+  "name": "Boxer",
+  "version": "0.1.0",
+  "author": "idv7lol contributors",
+  "description": "A German sports car's cluster: five overlapping round dials with the rev counter largest and in the middle, the speed also in figures, plain white numbers and thin rims. The gear sits in the right dial, where the car draws its own.",
+  "license": "GPL-3.0-or-later",
+  "target": {
+    "platform": "idrive7-mgu",
+    "display": "kombi-id7-12.3",
+    "renderer": "cluster-render"
+  },
+  "vehicleProfile": "turbo-ice",
+  "layout": {
+    "width": 1920,
+    "height": 720,
+    "background": "$background-2",
+    "reservedZones": [
+      {
+        "id": "cowl",
+        "name": "Top cowl (factory telltales)",
+        "kind": "factory",
+        "x": 730,
+        "y": 0,
+        "width": 460,
+        "height": 128
+      },
+      {
+        "id": "gear-bracket",
+        "name": "Gear bracket (factory gear display)",
+        "kind": "factory",
+        "x": 1410,
+        "y": 262,
+        "width": 252,
+        "height": 192
+      },
+      {
+        "id": "edrive-box",
+        "name": "eDrive status box (hybrids)",
+        "kind": "factory",
+        "x": 1770,
+        "y": 170,
+        "width": 150,
+        "height": 95
+      },
+      {
+        "id": "telltales-bottom",
+        "name": "Bottom telltale strip",
+        "kind": "factory",
+        "x": 560,
+        "y": 652,
+        "width": 960,
+        "height": 68
+      },
+      {
+        "id": "glass-corner-left",
+        "name": "Glass corner (left)",
+        "kind": "keep-clear",
+        "x": 0,
+        "y": 0,
+        "width": 394.54545454545456,
+        "height": 217,
+        "polygon": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 394.54545454545456,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "id": "glass-corner-right",
+        "name": "Glass corner (right)",
+        "kind": "keep-clear",
+        "x": 1525.4545454545455,
+        "y": 0,
+        "width": 394.54545454545456,
+        "height": 217,
+        "polygon": [
+          {
+            "x": 1920,
+            "y": 0
+          },
+          {
+            "x": 1525.4545454545455,
+            "y": 0
+          },
+          {
+            "x": 1920,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "id": "stock-map-window",
+        "name": "Stock map window (slot 0x100)",
+        "kind": "info",
+        "x": 416,
+        "y": 120,
+        "width": 1088,
+        "height": 480
+      }
+    ]
+  },
+  "palettes": {
+    "night": {
+      "name": "Classic",
+      "colors": {
+        "background": "#1a1d21",
+        "background-2": "#000000",
+        "surface": "#0f1113",
+        "face-2": "#060708",
+        "rim": "#aeb4bb",
+        "needle": "#ff2d1f",
+        "text": "#ffffff",
+        "text-muted": "#a7aeb6",
+        "track": "#33383f",
+        "accent": "#ff2d1f",
+        "accent-2": "#ff2d1f",
+        "outside": "#ffffff",
+        "success": "#38e07b",
+        "warning": "#ffb300",
+        "danger": "#ff2a20"
+      }
+    },
+    "sport": {
+      "name": "Sport",
+      "colors": {
+        "background": "#2b2203",
+        "background-2": "#000000",
+        "surface": "#0f1113",
+        "face-2": "#060708",
+        "rim": "#ffd21a",
+        "needle": "#ffd21a",
+        "text": "#ffffff",
+        "text-muted": "#b8b19a",
+        "track": "#33383f",
+        "accent": "#ffd21a",
+        "accent-2": "#ffd21a",
+        "outside": "#ffffff",
+        "success": "#38e07b",
+        "warning": "#ffb300",
+        "danger": "#ff2a20"
+      }
+    },
+    "eco": {
+      "name": "Green",
+      "colors": {
+        "background": "#0b2419",
+        "background-2": "#000000",
+        "surface": "#0d2a1e",
+        "face-2": "#071710",
+        "rim": "#b9c6bf",
+        "needle": "#ff7a2a",
+        "text": "#ffffff",
+        "text-muted": "#9dbcae",
+        "track": "#33383f",
+        "accent": "#ff7a2a",
+        "accent-2": "#ff7a2a",
+        "outside": "#ffffff",
+        "success": "#38e07b",
+        "warning": "#ffb300",
+        "danger": "#ff2a20"
+      }
+    }
+  },
+  "palette": {
+    "default": "night",
+    "byDriveMode": {
+      "SPORT": "sport",
+      "SPORT_PLUS": "sport",
+      "ECO_PRO": "eco"
+    },
+    "allowManual": true
+  },
+  "fonts": {
+    "default": {
+      "family": "display"
+    }
+  },
+  "assets": {},
+  "animations": {},
+  "components": [
+    {
+      "id": "bg",
+      "name": "Background",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 720,
+      "locked": true,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$background"
+            },
+            {
+              "offset": 1,
+              "color": "$background-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "face-fuel",
+      "name": "Fuel dial face",
+      "type": "ellipse",
+      "x": 218,
+      "y": 220,
+      "width": 332,
+      "height": 332,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$surface"
+            },
+            {
+              "offset": 1,
+              "color": "$face-2"
+            }
+          ]
+        },
+        "stroke": {
+          "color": "$rim",
+          "width": 4
+        }
+      }
+    },
+    {
+      "id": "fuel-dial",
+      "name": "Fuel",
+      "type": "gauge.arc",
+      "x": 228,
+      "y": 230,
+      "width": 312,
+      "height": 312,
+      "binding": {
+        "signal": "fuel.level",
+        "min": 0,
+        "max": 100
+      },
+      "props": {
+        "startAngle": 110,
+        "sweepAngle": 140,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": false
+        },
+        "ticks": {
+          "major": 4,
+          "minor": 4,
+          "majorLength": 14.110000000000001,
+          "minorLength": 8.3,
+          "majorWidth": 3.3200000000000003,
+          "minorWidth": 2,
+          "color": "$text",
+          "inset": 14
+        },
+        "labels": {
+          "show": true,
+          "every": 2,
+          "divisor": 1,
+          "format": "0",
+          "inset": 31,
+          "style": {
+            "size": 24,
+            "weight": "medium",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle"
+          }
+        },
+        "needle": {
+          "show": true,
+          "color": "$needle",
+          "width": 7,
+          "length": 0.9,
+          "tail": 0.14,
+          "shape": "tapered",
+          "cap": {
+            "show": true,
+            "radius": 15,
+            "color": "$track"
+          }
+        }
+      }
+    },
+    {
+      "id": "fuel-label",
+      "name": "Fuel label",
+      "type": "text",
+      "x": 348,
+      "y": 430,
+      "width": 100,
+      "height": 26,
+      "props": {
+        "text": "Fuel %",
+        "style": {
+          "size": 20,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "type": "text",
+      "x": 304,
+      "y": 592,
+      "width": 160,
+      "height": 38,
+      "binding": {
+        "signal": "vehicle.range"
+      },
+      "props": {
+        "text": "{value} km",
+        "format": "0",
+        "style": {
+          "size": 30,
+          "weight": "medium",
+          "color": "$outside",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "face-gear",
+      "name": "Gear dial face",
+      "type": "ellipse",
+      "x": 1370,
+      "y": 220,
+      "width": 332,
+      "height": 332,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$surface"
+            },
+            {
+              "offset": 1,
+              "color": "$face-2"
+            }
+          ]
+        },
+        "stroke": {
+          "color": "$rim",
+          "width": 4
+        }
+      }
+    },
+    {
+      "id": "gear",
+      "name": "Gear",
+      "type": "indicator.gear",
+      "x": 1476,
+      "y": 288,
+      "width": 150,
+      "height": 140,
+      "binding": {
+        "signal": "transmission.gear"
+      },
+      "props": {
+        "style": {
+          "size": 132,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "showMode": false,
+        "modeSignal": "transmission.mode",
+        "mapping": {}
+      }
+    },
+    {
+      "id": "drive-mode",
+      "name": "Driving mode",
+      "type": "text",
+      "x": 1481,
+      "y": 458,
+      "width": 140,
+      "height": 30,
+      "binding": {
+        "signal": "drive.mode",
+        "fallback": "hide"
+      },
+      "props": {
+        "text": "{value}",
+        "style": {
+          "size": 22,
+          "weight": "medium",
+          "color": "$needle",
+          "align": "center",
+          "baseline": "middle",
+          "uppercase": true,
+          "letterSpacing": 1
+        }
+      }
+    },
+    {
+      "id": "face-speed",
+      "name": "Speed dial face",
+      "type": "ellipse",
+      "x": 444,
+      "y": 198,
+      "width": 376,
+      "height": 376,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$surface"
+            },
+            {
+              "offset": 1,
+              "color": "$face-2"
+            }
+          ]
+        },
+        "stroke": {
+          "color": "$rim",
+          "width": 4
+        }
+      }
+    },
+    {
+      "id": "speed-dial",
+      "name": "Speed",
+      "type": "gauge.arc",
+      "x": 454,
+      "y": 208,
+      "width": 356,
+      "height": 356,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 300,
+        "smoothing": 0.06
+      },
+      "props": {
+        "startAngle": 80,
+        "sweepAngle": 200,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": false
+        },
+        "ticks": {
+          "major": 6,
+          "minor": 4,
+          "majorLength": 15.98,
+          "minorLength": 9.4,
+          "majorWidth": 3.7600000000000002,
+          "minorWidth": 2,
+          "color": "$text",
+          "inset": 14
+        },
+        "labels": {
+          "show": true,
+          "every": 1,
+          "divisor": 1,
+          "format": "0",
+          "inset": 31,
+          "style": {
+            "size": 26,
+            "weight": "medium",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle"
+          }
+        },
+        "needle": {
+          "show": true,
+          "color": "$needle",
+          "width": 8,
+          "length": 0.9,
+          "tail": 0.14,
+          "shape": "tapered",
+          "cap": {
+            "show": true,
+            "radius": 17,
+            "color": "$track"
+          }
+        }
+      }
+    },
+    {
+      "id": "speed-label",
+      "name": "Speed dial label",
+      "type": "text",
+      "x": 554,
+      "y": 436,
+      "width": 120,
+      "height": 24,
+      "props": {
+        "text": "km/h",
+        "style": {
+          "size": 20,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "face-oil",
+      "name": "Oil dial face",
+      "type": "ellipse",
+      "x": 1100,
+      "y": 198,
+      "width": 376,
+      "height": 376,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$surface"
+            },
+            {
+              "offset": 1,
+              "color": "$face-2"
+            }
+          ]
+        },
+        "stroke": {
+          "color": "$rim",
+          "width": 4
+        }
+      }
+    },
+    {
+      "id": "oil-dial",
+      "name": "Oil temperature",
+      "type": "gauge.arc",
+      "x": 1110,
+      "y": 208,
+      "width": 356,
+      "height": 356,
+      "binding": {
+        "signal": "engine.oil.temp",
+        "min": 50,
+        "max": 150
+      },
+      "props": {
+        "startAngle": 260,
+        "sweepAngle": 200,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": false
+        },
+        "ticks": {
+          "major": 5,
+          "minor": 3,
+          "majorLength": 15.98,
+          "minorLength": 9.4,
+          "majorWidth": 3.7600000000000002,
+          "minorWidth": 2,
+          "color": "$text",
+          "inset": 14
+        },
+        "labels": {
+          "show": true,
+          "every": 1,
+          "divisor": 1,
+          "format": "0",
+          "inset": 31,
+          "style": {
+            "size": 26,
+            "weight": "medium",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle"
+          }
+        },
+        "needle": {
+          "show": true,
+          "color": "$needle",
+          "width": 8,
+          "length": 0.9,
+          "tail": 0.14,
+          "shape": "tapered",
+          "cap": {
+            "show": true,
+            "radius": 17,
+            "color": "$track"
+          }
+        }
+      }
+    },
+    {
+      "id": "oil-label",
+      "name": "Oil dial label",
+      "type": "text",
+      "x": 1252,
+      "y": 436,
+      "width": 120,
+      "height": 24,
+      "props": {
+        "text": "Oil °C",
+        "style": {
+          "size": 20,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "face-rev",
+      "name": "Rev counter face",
+      "type": "ellipse",
+      "x": 714,
+      "y": 140,
+      "width": 492,
+      "height": 492,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$surface"
+            },
+            {
+              "offset": 1,
+              "color": "$face-2"
+            }
+          ]
+        },
+        "stroke": {
+          "color": "$rim",
+          "width": 4
+        }
+      }
+    },
+    {
+      "id": "rev-dial",
+      "name": "Revs",
+      "type": "gauge.arc",
+      "x": 724,
+      "y": 150,
+      "width": 472,
+      "height": 472,
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 0,
+        "max": 6000,
+        "smoothing": 0.05
+      },
+      "props": {
+        "startAngle": 150,
+        "sweepAngle": 240,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": false
+        },
+        "ticks": {
+          "major": 6,
+          "minor": 9,
+          "majorLength": 20.91,
+          "minorLength": 12.3,
+          "majorWidth": 4.92,
+          "minorWidth": 2,
+          "color": "$text",
+          "inset": 20,
+          "redlineColor": "$danger"
+        },
+        "labels": {
+          "show": true,
+          "every": 1,
+          "divisor": 1000,
+          "format": "0",
+          "inset": 46,
+          "style": {
+            "size": 46,
+            "weight": "medium",
+            "color": "$text",
+            "align": "center",
+            "baseline": "middle"
+          }
+        },
+        "needle": {
+          "show": true,
+          "color": "$needle",
+          "width": 12,
+          "length": 0.9,
+          "tail": 0.14,
+          "shape": "tapered",
+          "cap": {
+            "show": true,
+            "radius": 28,
+            "color": "$track"
+          }
+        },
+        "redline": {
+          "show": true,
+          "from": 5000,
+          "color": "$danger",
+          "width": 9,
+          "placement": "outer"
+        }
+      }
+    },
+    {
+      "id": "rev-label",
+      "name": "Rev counter label",
+      "type": "text",
+      "x": 890,
+      "y": 300,
+      "width": 140,
+      "height": 24,
+      "props": {
+        "text": "1/min x 1000",
+        "style": {
+          "size": 20,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "type": "text",
+      "x": 850,
+      "y": 478,
+      "width": 220,
+      "height": 88,
+      "binding": {
+        "signal": "vehicle.speed"
+      },
+      "props": {
+        "text": "{value}",
+        "format": "0",
+        "style": {
+          "size": 88,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-unit",
+      "name": "Speed unit",
+      "type": "text",
+      "x": 910,
+      "y": 562,
+      "width": 100,
+      "height": 28,
+      "props": {
+        "text": "km/h",
+        "style": {
+          "size": 24,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "type": "clock",
+      "x": 572,
+      "y": 592,
+      "width": 120,
+      "height": 38,
+      "props": {
+        "format": "24h",
+        "showSeconds": false,
+        "showSuffix": false,
+        "style": {
+          "size": 32,
+          "weight": "medium",
+          "color": "$outside",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "outside",
+      "name": "Outside temperature",
+      "type": "text",
+      "x": 1476,
+      "y": 592,
+      "width": 120,
+      "height": 38,
+      "binding": {
+        "signal": "environment.outside.temp"
+      },
+      "props": {
+        "text": "{value} °C",
+        "format": "0",
+        "style": {
+          "size": 30,
+          "weight": "medium",
+          "color": "$outside",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "cruise-icon",
+      "name": "Cruise",
+      "type": "telltale",
+      "x": 1242,
+      "y": 596,
+      "width": 30,
+      "height": 30,
+      "binding": {
+        "signal": "vehicle.cruise.active"
+      },
+      "visibleWhen": {
+        "signal": "vehicle.cruise.active",
+        "op": "truthy"
+      },
+      "props": {
+        "icon": "cruise",
+        "onColor": "$success",
+        "offColor": "$track",
+        "hideWhenOff": true
+      }
+    },
+    {
+      "id": "cruise-speed",
+      "name": "Cruise set speed",
+      "type": "text",
+      "x": 1280,
+      "y": 596,
+      "width": 70,
+      "height": 30,
+      "binding": {
+        "signal": "vehicle.cruise.speed"
+      },
+      "visibleWhen": {
+        "signal": "vehicle.cruise.active",
+        "op": "truthy"
+      },
+      "props": {
+        "text": "{value}",
+        "format": "0",
+        "style": {
+          "size": 27,
+          "weight": "medium",
+          "color": "$success",
+          "align": "left",
+          "baseline": "middle"
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "faces",
+      "label": "Dial faces",
+      "values": [
+        {
+          "id": "palette",
+          "label": "As the palette"
+        },
+        {
+          "id": "black",
+          "label": "Black",
+          "colors": {
+            "surface": "#0f1113",
+            "face-2": "#060708",
+            "text": "#ffffff",
+            "text-muted": "#a7aeb6",
+            "needle": "#ff2d1f"
+          }
+        },
+        {
+          "id": "white",
+          "label": "White",
+          "colors": {
+            "surface": "#f3f3ef",
+            "face-2": "#d5d7d6",
+            "text": "#14161a",
+            "text-muted": "#5d646c",
+            "needle": "#d8180f"
+          }
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "colors": {
+            "surface": "#ffd21a",
+            "face-2": "#f0b400",
+            "text": "#14161a",
+            "text-muted": "#5a4a10",
+            "needle": "#c8140c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "label": "Gear on the right",
+      "values": [
+        {
+          "id": "shown",
+          "label": "Drawn by the theme"
+        },
+        {
+          "id": "car",
+          "label": "Only the car's own",
+          "set": [
+            {
+              "component": "gear",
+              "set": {
+                "props.style.color": "transparent"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "createdWith": "idv7lol",
+    "tags": ["sport", "dials", "classic"],
+    "preview": "preview.png"
+  }
+}

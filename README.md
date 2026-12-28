@@ -269,7 +269,8 @@ MGU Store removes it completely. This is experimental software: see
   import pictures, GIFs or short videos and edit them, try it with the simulator, and build. In
   English, Spanish, Russian, Japanese and Simplified Chinese, on the desktop or in the
   [browser](https://www.idv7lol.com/editor/).
-- **Themes to start from.** The newest first: Overtake (a race dial with power,
+- **Themes to start from.** The newest first: Tifosi (a big yellow rev counter, red
+  in Sport, between two dark rings), Boxer (five overlapping round dials), Overtake (a race dial with power,
   boost and a SHIFT light), Aura (two clean rings around a map
   window on a colour wash, warnings only when needed), Halo (minimalist: one slim glowing
   rev arc over a large speed, a few quiet readings, no boxes), Dual Glass (two large glass dials

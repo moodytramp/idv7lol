@@ -12,6 +12,13 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Tifosi**, in the style of Italian sports cars: a big coloured rev counter in the middle (yellow,
+  red in Sport, white in Eco Pro) between two dark rings, the speed on the left and the gear on the
+  right. In the Studio's templates; not one of the themes the car app carries (tested locally, not
+  tried on a car).
+- **Boxer**, in the style of German sports cars: five overlapping round dials (fuel, speed, revs, oil
+  temperature, gear) with the speed also in figures; black, white or yellow faces. In the Studio's
+  templates; not one of the themes the car app carries (tested locally, not tried on a car).
 - **Overtake**, a sporty theme: one big segmented rev dial with a red needle and the speed in its
   hub, power and boost on the left, a large gear and the oil temperature on the right. From
   5000 rpm the hub flushes red and says SHIFT. In the Studio's templates; not one of the themes the

@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "id": "tifosi",
+  "name": "Tifosi",
+  "version": "0.1.0",
+  "author": "idv7lol contributors",
+  "description": "An Italian sports car's cluster: a big coloured rev counter in the middle, yellow in Comfort, red in Sport and white in Eco Pro, with the speed on the left and the gear on the right in dark rings.",
+  "license": "GPL-3.0-or-later",
+  "target": {
+    "platform": "idrive7-mgu",
+    "display": "kombi-id7-12.3",
+    "renderer": "cluster-render"
+  },
+  "vehicleProfile": "turbo-ice",
+  "layout": {
+    "width": 1920,
+    "height": 720,
+    "background": "$background-2",
+    "reservedZones": [
+      {
+        "id": "cowl",
+        "name": "Top cowl (factory telltales)",
+        "kind": "factory",
+        "x": 730,
+        "y": 0,
+        "width": 460,
+        "height": 128
+      },
+      {
+        "id": "gear-bracket",
+        "name": "Gear bracket (factory gear display)",
+        "kind": "factory",
+        "x": 1410,
+        "y": 262,
+        "width": 252,
+        "height": 192
+      },
+      {
+        "id": "edrive-box",
+        "name": "eDrive status box (hybrids)",
+        "kind": "factory",
+        "x": 1770,
+        "y": 170,
+        "width": 150,
+        "height": 95
+      },
+      {
+        "id": "telltales-bottom",
+        "name": "Bottom telltale strip",
+        "kind": "factory",
+        "x": 560,
+        "y": 652,
+        "width": 960,
+        "height": 68
+      },
+      {
+        "id": "glass-corner-left",
+        "name": "Glass corner (left)",
+        "kind": "keep-clear",
+        "x": 0,
+        "y": 0,
+        "width": 394.54545454545456,
+        "height": 217,
+        "polygon": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 394.54545454545456,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "id": "glass-corner-right",
+        "name": "Glass corner (right)",
+        "kind": "keep-clear",
+        "x": 1525.4545454545455,
+        "y": 0,
+        "width": 394.54545454545456,
+        "height": 217,
+        "polygon": [
+          {
+            "x": 1920,
+            "y": 0
+          },
+          {
+            "x": 1525.4545454545455,
+            "y": 0
+          },
+          {
+            "x": 1920,
+            "y": 217
+          }
+        ]
+      },
+      {
+        "id": "stock-map-window",
+        "name": "Stock map window (slot 0x100)",
+        "kind": "info",
+        "x": 416,
+        "y": 120,
+        "width": 1088,
+        "height": 480
+      }
+    ]
+  },
+  "palettes": {
+    "night": {
+      "name": "Giallo",
+      "colors": {
+        "background": "#1b0608",
+        "background-2": "#050505",
+        "surface": "#141416",
+        "face": "#ffd400",
+        "face-2": "#f2ae00",
+        "ink": "#111111",
+        "needle": "#d40a12",
+        "redzone": "#d40a12",
+        "rim": "#c9ccd1",
+        "text": "#ffffff",
+        "text-muted": "#b9a9a9",
+        "track": "#34272a",
+        "accent": "#ffd400",
+        "accent-2": "#ffd400",
+        "success": "#38e07b",
+        "warning": "#ffb300",
+        "danger": "#ff2a20"
+      }
+    },
+    "sport": {
+      "name": "Rosso",
+      "colors": {
+        "background": "#2c0306",
+        "background-2": "#050505",
+        "surface": "#141416",
+        "face": "#e0121a",
+        "face-2": "#9c060d",
+        "ink": "#ffffff",
+        "needle": "#ffffff",
+        "redzone": "#ffd400",
+        "rim": "#c9ccd1",
+        "text": "#ffffff",
+        "text-muted": "#d0a6a8",
+        "track": "#4a1519",
+        "accent": "#ff3a30",
+        "accent-2": "#ff3a30",
+        "success": "#38e07b",
+        "warning": "#ffb300",
+        "danger": "#ff2a20"
+      }
+    },
+    "eco": {
+      "name": "Bianco",
+      "colors": {
+        "background": "#101214",
+        "background-2": "#050505",
+        "surface": "#141416",
+        "face": "#f4f4f0",
+        "face-2": "#cfd2d2",
+        "ink": "#15171a",
+        "needle": "#d40a12",
+        "redzone": "#d40a12",
+        "rim": "#c9ccd1",
+        "text": "#ffffff",
+        "text-muted": "#a9afb5",
+        "track": "#2c3136",
+        "accent": "#f4f4f0",
+        "accent-2": "#f4f4f0",
+        "success": "#38e07b",
+        "warning": "#ffb300",
+        "danger": "#ff2a20"
+      }
+    }
+  },
+  "palette": {
+    "default": "night",
+    "byDriveMode": {
+      "SPORT": "sport",
+      "SPORT_PLUS": "sport",
+      "ECO_PRO": "eco"
+    },
+    "allowManual": true
+  },
+  "fonts": {
+    "default": {
+      "family": "display"
+    }
+  },
+  "assets": {},
+  "animations": {},
+  "components": [
+    {
+      "id": "bg",
+      "name": "Background",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 720,
+      "locked": true,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$background"
+            },
+            {
+              "offset": 1,
+              "color": "$background-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ring-left",
+      "name": "Ring left",
+      "type": "ellipse",
+      "x": 194,
+      "y": 200,
+      "width": 380,
+      "height": 380,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$surface"
+            },
+            {
+              "offset": 1,
+              "color": "$background-2"
+            }
+          ]
+        },
+        "stroke": {
+          "color": "$rim",
+          "width": 3
+        }
+      }
+    },
+    {
+      "id": "ring-right",
+      "name": "Ring right",
+      "type": "ellipse",
+      "x": 1346,
+      "y": 200,
+      "width": 380,
+      "height": 380,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$surface"
+            },
+            {
+              "offset": 1,
+              "color": "$background-2"
+            }
+          ]
+        },
+        "stroke": {
+          "color": "$rim",
+          "width": 3
+        }
+      }
+    },
+    {
+      "id": "speed-arc",
+      "name": "Speed arc",
+      "type": "gauge.arc",
+      "x": 206,
+      "y": 212,
+      "width": 356,
+      "height": 356,
+      "binding": {
+        "signal": "vehicle.speed",
+        "min": 0,
+        "max": 280,
+        "smoothing": 0.06
+      },
+      "props": {
+        "startAngle": 135,
+        "sweepAngle": 270,
+        "track": {
+          "show": true,
+          "color": "$track",
+          "width": 12
+        },
+        "fill": {
+          "show": true,
+          "color": "$accent",
+          "width": 12
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "fuel-arc",
+      "name": "Fuel arc",
+      "type": "gauge.arc",
+      "x": 1358,
+      "y": 212,
+      "width": 356,
+      "height": 356,
+      "binding": {
+        "signal": "fuel.level",
+        "min": 0,
+        "max": 100
+      },
+      "props": {
+        "startAngle": 135,
+        "sweepAngle": 270,
+        "track": {
+          "show": true,
+          "color": "$track",
+          "width": 12
+        },
+        "fill": {
+          "show": true,
+          "color": "$accent",
+          "width": 12
+        },
+        "ticks": {
+          "major": 0,
+          "minor": 0
+        },
+        "labels": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "name": "Rev counter rim",
+      "type": "ellipse",
+      "x": 710,
+      "y": 140,
+      "width": 500,
+      "height": 500,
+      "props": {
+        "fill": "$background-2",
+        "stroke": {
+          "color": "$rim",
+          "width": 5
+        }
+      }
+    },
+    {
+      "id": "face",
+      "name": "Rev counter face",
+      "type": "ellipse",
+      "x": 722,
+      "y": 152,
+      "width": 476,
+      "height": 476,
+      "props": {
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "$face"
+            },
+            {
+              "offset": 1,
+              "color": "$face-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rev-dial",
+      "name": "Revs",
+      "type": "gauge.arc",
+      "x": 722,
+      "y": 152,
+      "width": 476,
+      "height": 476,
+      "binding": {
+        "signal": "engine.rpm",
+        "min": 0,
+        "max": 6000,
+        "smoothing": 0.05
+      },
+      "props": {
+        "startAngle": 140,
+        "sweepAngle": 260,
+        "track": {
+          "show": false
+        },
+        "fill": {
+          "show": false
+        },
+        "ticks": {
+          "major": 6,
+          "minor": 9,
+          "majorLength": 26,
+          "minorLength": 13,
+          "majorWidth": 7,
+          "minorWidth": 2.5,
+          "color": "$ink",
+          "inset": 24,
+          "redlineColor": "$redzone"
+        },
+        "labels": {
+          "show": true,
+          "divisor": 1000,
+          "format": "0",
+          "inset": 46,
+          "style": {
+            "size": 56,
+            "weight": "bold",
+            "color": "$ink",
+            "align": "center",
+            "baseline": "middle"
+          }
+        },
+        "needle": {
+          "show": true,
+          "color": "$needle",
+          "width": 13,
+          "length": 0.86,
+          "tail": 0.16,
+          "shape": "tapered",
+          "cap": {
+            "show": true,
+            "radius": 34,
+            "color": "$background-2"
+          }
+        },
+        "redline": {
+          "show": true,
+          "from": 5000,
+          "color": "$redzone",
+          "width": 12,
+          "placement": "outer"
+        }
+      }
+    },
+    {
+      "id": "rpm-text",
+      "name": "Rev scale",
+      "type": "text",
+      "x": 870,
+      "y": 486,
+      "width": 180,
+      "height": 26,
+      "props": {
+        "text": "rpm x 1000",
+        "style": {
+          "size": 21,
+          "weight": "medium",
+          "color": "$ink",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "flag-1",
+      "name": "Flag 1",
+      "type": "rect",
+      "x": 921,
+      "y": 530,
+      "width": 26,
+      "height": 14,
+      "props": {
+        "fill": "#009246"
+      }
+    },
+    {
+      "id": "flag-2",
+      "name": "Flag 2",
+      "type": "rect",
+      "x": 947,
+      "y": 530,
+      "width": 26,
+      "height": 14,
+      "props": {
+        "fill": "#ffffff"
+      }
+    },
+    {
+      "id": "flag-3",
+      "name": "Flag 3",
+      "type": "rect",
+      "x": 973,
+      "y": 530,
+      "width": 26,
+      "height": 14,
+      "props": {
+        "fill": "#ce2b37"
+      }
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "type": "text",
+      "x": 244,
+      "y": 314,
+      "width": 280,
+      "height": 130,
+      "binding": {
+        "signal": "vehicle.speed"
+      },
+      "props": {
+        "text": "{value}",
+        "format": "0",
+        "style": {
+          "size": 122,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "speed-unit",
+      "name": "Speed unit",
+      "type": "text",
+      "x": 324,
+      "y": 446,
+      "width": 120,
+      "height": 30,
+      "props": {
+        "text": "km/h",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "type": "text",
+      "x": 304,
+      "y": 518,
+      "width": 160,
+      "height": 34,
+      "binding": {
+        "signal": "vehicle.range"
+      },
+      "props": {
+        "text": "{value} km",
+        "format": "0",
+        "style": {
+          "size": 28,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "gear",
+      "name": "Gear",
+      "type": "indicator.gear",
+      "x": 1426,
+      "y": 288,
+      "width": 220,
+      "height": 150,
+      "binding": {
+        "signal": "transmission.gear"
+      },
+      "props": {
+        "style": {
+          "size": 150,
+          "weight": "bold",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        },
+        "showMode": false,
+        "modeSignal": "transmission.mode",
+        "mapping": {}
+      }
+    },
+    {
+      "id": "drive-mode",
+      "name": "Driving mode",
+      "type": "text",
+      "x": 1456,
+      "y": 462,
+      "width": 160,
+      "height": 30,
+      "binding": {
+        "signal": "drive.mode",
+        "fallback": "hide"
+      },
+      "props": {
+        "text": "{value}",
+        "style": {
+          "size": 24,
+          "weight": "medium",
+          "color": "$accent",
+          "align": "center",
+          "baseline": "middle",
+          "uppercase": true,
+          "letterSpacing": 1
+        }
+      }
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel",
+      "type": "text",
+      "x": 1456,
+      "y": 518,
+      "width": 160,
+      "height": 34,
+      "binding": {
+        "signal": "fuel.level"
+      },
+      "props": {
+        "text": "Fuel {value} %",
+        "format": "0",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "type": "clock",
+      "x": 600,
+      "y": 592,
+      "width": 110,
+      "height": 38,
+      "props": {
+        "format": "24h",
+        "showSeconds": false,
+        "showSuffix": false,
+        "style": {
+          "size": 32,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Oil temperature",
+      "type": "text",
+      "x": 1190,
+      "y": 592,
+      "width": 150,
+      "height": 38,
+      "binding": {
+        "signal": "engine.oil.temp"
+      },
+      "props": {
+        "text": "Oil {value} °C",
+        "format": "0",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "outside",
+      "name": "Outside temperature",
+      "type": "text",
+      "x": 324,
+      "y": 596,
+      "width": 120,
+      "height": 36,
+      "binding": {
+        "signal": "environment.outside.temp"
+      },
+      "props": {
+        "text": "{value} °C",
+        "format": "0",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "coolant",
+      "name": "Coolant temperature",
+      "type": "text",
+      "x": 1436,
+      "y": 596,
+      "width": 200,
+      "height": 36,
+      "binding": {
+        "signal": "engine.coolant.temp"
+      },
+      "props": {
+        "text": "Water {value} °C",
+        "format": "0",
+        "style": {
+          "size": 26,
+          "weight": "medium",
+          "color": "$text-muted",
+          "align": "center",
+          "baseline": "middle"
+        }
+      }
+    },
+    {
+      "id": "cruise-icon",
+      "name": "Cruise",
+      "type": "telltale",
+      "x": 338,
+      "y": 262,
+      "width": 30,
+      "height": 30,
+      "binding": {
+        "signal": "vehicle.cruise.active"
+      },
+      "visibleWhen": {
+        "signal": "vehicle.cruise.active",
+        "op": "truthy"
+      },
+      "props": {
+        "icon": "cruise",
+        "onColor": "$success",
+        "offColor": "$track",
+        "hideWhenOff": true
+      }
+    },
+    {
+      "id": "cruise-speed",
+      "name": "Cruise set speed",
+      "type": "text",
+      "x": 376,
+      "y": 262,
+      "width": 70,
+      "height": 30,
+      "binding": {
+        "signal": "vehicle.cruise.speed"
+      },
+      "visibleWhen": {
+        "signal": "vehicle.cruise.active",
+        "op": "truthy"
+      },
+      "props": {
+        "text": "{value}",
+        "format": "0",
+        "style": {
+          "size": 27,
+          "weight": "medium",
+          "color": "$success",
+          "align": "left",
+          "baseline": "middle"
+        }
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "face",
+      "label": "Rev counter colour",
+      "values": [
+        {
+          "id": "mode",
+          "label": "Follows the driving mode"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "colors": {
+            "face": "#ffd400",
+            "face-2": "#f2ae00",
+            "ink": "#111111",
+            "needle": "#d40a12",
+            "redzone": "#d40a12",
+            "accent": "#ffd400",
+            "accent-2": "#ffd400"
+          }
+        },
+        {
+          "id": "red",
+          "label": "Red",
+          "colors": {
+            "face": "#e0121a",
+            "face-2": "#9c060d",
+            "ink": "#ffffff",
+            "needle": "#ffffff",
+            "redzone": "#ffd400",
+            "accent": "#ff3a30",
+            "accent-2": "#ff3a30"
+          }
+        },
+        {
+          "id": "white",
+          "label": "White",
+          "colors": {
+            "face": "#f4f4f0",
+            "face-2": "#cfd2d2",
+            "ink": "#15171a",
+            "needle": "#d40a12",
+            "redzone": "#d40a12",
+            "accent": "#f4f4f0",
+            "accent-2": "#f4f4f0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "label": "Gear on the right",
+      "values": [
+        {
+          "id": "shown",
+          "label": "Drawn by the theme"
+        },
+        {
+          "id": "car",
+          "label": "Only the car's own",
+          "set": [
+            {
+              "component": "gear",
+              "set": {
+                "props.style.color": "transparent"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "createdWith": "idv7lol",
+    "tags": ["sport", "dial", "italian"],
+    "preview": "preview.png"
+  }
+}
