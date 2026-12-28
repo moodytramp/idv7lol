@@ -12,6 +12,10 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Vertex**, in the style of German performance coupés: two angular open dials, speed left and revs
+  right, whose needles follow the edge, with small fuel and oil gauges beside them. Frames, ticks and
+  numbers are two pictures over plain needles, so it has few layers; its scales stay in km/h and °C.
+  In the Studio's templates; not one of the themes the car app carries (tested locally, not tried on a car).
 - **Tifosi**, in the style of Italian sports cars: a big coloured rev counter in the middle (yellow,
   red in Sport, white in Eco Pro) between two dark rings, the speed on the left and the gear on the
   right. In the Studio's templates; not one of the themes the car app carries (tested locally, not
@@ -40,6 +44,8 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Fixed
 
+- Validation: a dial with a needle is measured by its circle against the slanted glass corners, not by
+  the corners of its square box, which reported dials that stay clear of them (tested locally).
 - Car app 0.2.39: a layout goes up at most four pieces at a time. The stages of 0.2.38 went by shader,
   so all of a theme's texts, 10 to 30 layers in the bundled ones, still went up in one stage. A driver
   who tried Modern saw its rev bar for about 2 s, then the cluster went black and came back as BMW's.
