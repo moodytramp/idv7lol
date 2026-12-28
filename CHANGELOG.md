@@ -12,10 +12,11 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
-- **Dual Glass**, a theme in the style of phone-driven full-width clusters: a map window in the
-  middle with a speed and a rev dial on glass discs over its sides, and a column of cards at each
-  edge: range, consumption and odometer left, boost, oil and coolant right. Night, Sport and Eco palettes, four dial colours. In the Studio's templates;
-  not one of the themes the car app carries (tested locally, not tried on a car).
+- **Dual Glass**, a theme in the style of phone-driven full-width clusters: a map window between
+  two large glass dials, with a column of cards at each edge: range, consumption and odometer left,
+  boost, oil and coolant right. The rev dial is centred on the car's own gear display, which covers
+  the gear the theme draws there; a theme option hides the theme's gear. Night,
+  Sport and Eco palettes, four dial colours. In the Studio's templates; not one of the themes the car app carries (tested locally, not tried on a car).
 
 ### Fixed
 
