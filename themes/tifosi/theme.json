@@ -422,7 +422,7 @@
           "majorWidth": 7,
           "minorWidth": 2.5,
           "color": "$ink",
-          "inset": 24,
+          "inset": 3,
           "redlineColor": "$redzone"
         },
         "labels": {

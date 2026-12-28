@@ -837,7 +837,7 @@
           "majorWidth": 4.92,
           "minorWidth": 2,
           "color": "$text",
-          "inset": 20,
+          "inset": 3,
           "redlineColor": "$danger"
         },
         "labels": {
