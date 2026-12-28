@@ -294,7 +294,7 @@
       "binding": {
         "signal": "engine.rpm",
         "min": 0,
-        "max": 7000,
+        "max": 6000,
         "smoothing": 0.06
       },
       "props": {
@@ -327,8 +327,8 @@
           "cap": "round",
           "zones": [
             {
-              "from": 6000,
-              "to": 7000,
+              "from": 5000,
+              "to": 6000,
               "color": "$danger"
             }
           ]
@@ -345,7 +345,7 @@
         },
         "redline": {
           "show": true,
-          "from": 7000,
+          "from": 6000,
           "color": "$danger",
           "width": 14,
           "placement": "outer"
@@ -366,8 +366,8 @@
       "width": 404.0,
       "height": 404.0,
       "props": {
-        "startAngle": 366.42857142857144,
-        "sweepAngle": 38.57142857142857,
+        "startAngle": 360.0,
+        "sweepAngle": 45.0,
         "stroke": {
           "color": "$danger",
           "width": 22

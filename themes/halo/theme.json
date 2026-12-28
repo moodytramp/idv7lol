@@ -198,7 +198,7 @@
       "binding": {
         "signal": "engine.rpm",
         "min": 0,
-        "max": 7000,
+        "max": 6000,
         "smoothing": 0.06
       },
       "props": {
@@ -231,14 +231,14 @@
           "cap": "butt",
           "zones": [
             {
-              "from": 6000,
-              "to": 7000,
+              "from": 5000,
+              "to": 6000,
               "color": "$danger"
             }
           ]
         },
         "ticks": {
-          "major": 7,
+          "major": 6,
           "minor": 0,
           "majorLength": 5,
           "minorLength": 0,
@@ -264,7 +264,7 @@
         },
         "redline": {
           "show": true,
-          "from": 7000,
+          "from": 6000,
           "color": "$danger",
           "width": 14,
           "placement": "outer"
@@ -286,8 +286,8 @@
       "height": 1254,
       "opacity": 0.5,
       "props": {
-        "startAngle": 300.7142857142857,
-        "sweepAngle": 12.285714285714286,
+        "startAngle": 298.6666666666667,
+        "sweepAngle": 14.333333333333334,
         "stroke": {
           "color": "$danger",
           "width": 10

@@ -446,7 +446,7 @@
       "binding": {
         "signal": "engine.rpm",
         "min": 0,
-        "max": 7000,
+        "max": 6000,
         "smoothing": 0.06
       },
       "props": {
@@ -477,14 +477,14 @@
           "mode": "solid",
           "zones": [
             {
-              "from": 6000,
-              "to": 7000,
+              "from": 5000,
+              "to": 6000,
               "color": "$danger"
             }
           ]
         },
         "ticks": {
-          "major": 7,
+          "major": 6,
           "minor": 4,
           "majorLength": 11,
           "minorLength": 6,
@@ -519,7 +519,7 @@
         },
         "redline": {
           "show": true,
-          "from": 6000,
+          "from": 5000,
           "color": "$danger",
           "width": 12,
           "placement": "track"
