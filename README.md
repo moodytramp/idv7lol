@@ -269,7 +269,8 @@ MGU Store removes it completely. This is experimental software: see
   import pictures, GIFs or short videos and edit them, try it with the simulator, and build. In
   English, Spanish, Russian, Japanese and Simplified Chinese, on the desktop or in the
   [browser](https://www.idv7lol.com/editor/).
-- **Themes to start from.** The newest first: Aura (two clean rings around a map
+- **Themes to start from.** The newest first: Overtake (a race dial with power,
+  boost and a SHIFT light), Aura (two clean rings around a map
   window on a colour wash, warnings only when needed), Halo (minimalist: one slim glowing
   rev arc over a large speed, a few quiet readings, no boxes), Dual Glass (two large glass dials
   with a map window between them, with a column of cards at each edge, in the style of phone-driven full-width

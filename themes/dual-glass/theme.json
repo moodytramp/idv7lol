@@ -1288,7 +1288,7 @@
             {
               "component": "gear",
               "set": {
-                "opacity": 0
+                "props.style.color": "transparent"
               }
             }
           ]

@@ -12,6 +12,10 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Overtake**, a sporty theme: one big segmented rev dial with a red needle and the speed in its
+  hub, power and boost on the left, a large gear and the oil temperature on the right. From
+  5000 rpm the hub flushes red and says SHIFT. In the Studio's templates; not one of the themes the
+  car app carries (tested locally, not tried on a car).
 - **Aura**, a minimal theme in the style of phone-driven full-width clusters: a speed and a rev ring
   around a map window on a colour wash, with range and fuel, and warnings (engine hot, oil hot, low
   fuel) that show only when there is one. The rev ring is centred on the car's own gear display.

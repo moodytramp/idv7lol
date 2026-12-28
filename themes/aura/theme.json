@@ -845,7 +845,7 @@
             {
               "component": "bg",
               "set": {
-                "opacity": 0
+                "props.fill": "$background"
               }
             }
           ]
@@ -867,7 +867,7 @@
             {
               "component": "gear",
               "set": {
-                "opacity": 0
+                "props.style.color": "transparent"
               }
             }
           ]
