@@ -269,7 +269,9 @@ MGU Store removes it completely. This is experimental software: see
   import pictures, GIFs or short videos and edit them, try it with the simulator, and build. In
   English, Spanish, Russian, Japanese and Simplified Chinese, on the desktop or in the
   [browser](https://www.idv7lol.com/editor/).
-- **Themes to start from.** The newest first: Giallo (a yellow rev counter to 10 in the middle
+- **Themes to start from.** The newest first: Dual Glass (two glass dials with a map
+  window between them and rounded widgets beside, in the style of phone-driven full-width
+  clusters), Giallo (a yellow rev counter to 10 in the middle
   with the speed and the gear on two dark panels over it, a map window, tyre pressures and a
   carbon band along the bottom), Lily Pad (a night pond where a tree frog hops in
   the rev ring, faster the faster you go, with fireflies for shift lights and reeds for fuel, oil

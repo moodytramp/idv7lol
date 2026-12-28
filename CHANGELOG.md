@@ -10,6 +10,13 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Added
+
+- **Dual Glass**, a theme in the style of phone-driven full-width clusters: a speed and a rev dial
+  on glass discs, a map window between them, and rounded widgets for range, consumption, oil,
+  coolant and odometer. Night, Sport and Eco palettes, four dial colours. In the Studio's templates;
+  not one of the themes the car app carries (tested locally, not tried on a car).
+
 ### Fixed
 
 - Car app 0.2.38: a cluster that restarts with a layout on it no longer gets the layout again at every
