@@ -269,7 +269,18 @@ MGU Store removes it completely. This is experimental software: see
   import pictures, GIFs or short videos and edit them, try it with the simulator, and build. In
   English, Spanish, Russian, Japanese and Simplified Chinese, on the desktop or in the
   [browser](https://www.idv7lol.com/editor/).
-- **Themes to start from.** The newest first: Giallo (a yellow rev counter to 10 in the middle
+- **Themes to start from.** The newest first: Ribbon (a wide 1970s strip speedometer
+  with a cream face and orange needles), Meridian (a full-screen map with the
+  speed, the gear and two thin lines for revs and fuel over it), Mirror (two mirrored dials on a
+  metal panel, with small screens inside them), Grand Tourer (two dark green dials with champagne rims,
+  whose needles sweep towards each other), Vertex (two angular open dials whose red needles
+  follow the edge), Tifosi (a big yellow rev counter, red
+  in Sport, between two dark rings), Boxer (five overlapping round dials), Overtake (a race dial with power,
+  boost and a SHIFT light), Aura (two clean rings around a map
+  window on a colour wash, warnings only when needed), Halo (minimalist: one slim glowing
+  rev arc over a large speed, a few quiet readings, no boxes), Dual Glass (two large glass dials
+  with a map window between them, with a column of cards at each edge, in the style of phone-driven full-width
+  clusters), Giallo (a yellow rev counter to 10 in the middle
   with the speed and the gear on two dark panels over it, a map window, tyre pressures and a
   carbon band along the bottom), Lily Pad (a night pond where a tree frog hops in
   the rev ring, faster the faster you go, with fireflies for shift lights and reeds for fuel, oil

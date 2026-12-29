@@ -9,6 +9,17 @@ import voltRunner from '../../../../themes/volt-runner/theme.json';
 import lilyPad from '../../../../themes/lily-pad/theme.json';
 import neonDrive from '../../../../themes/neon-drive/theme.json';
 import mapView from '../../../../themes/map-view/theme.json';
+import dualGlass from '../../../../themes/dual-glass/theme.json';
+import ribbon from '../../../../themes/ribbon/theme.json';
+import meridian from '../../../../themes/meridian/theme.json';
+import mirror from '../../../../themes/mirror/theme.json';
+import grandTourer from '../../../../themes/grand-tourer/theme.json';
+import vertex from '../../../../themes/vertex/theme.json';
+import tifosi from '../../../../themes/tifosi/theme.json';
+import boxer from '../../../../themes/boxer/theme.json';
+import overtake from '../../../../themes/overtake/theme.json';
+import aura from '../../../../themes/aura/theme.json';
+import halo from '../../../../themes/halo/theme.json';
 import giallo from '../../../../themes/giallo/theme.json';
 import heritage89 from '../../../../themes/heritage-89/theme.json';
 import minimal from '../../../../themes/examples/minimal/theme.json';
@@ -42,6 +53,17 @@ function template(id: string, doc: unknown): Template | null {
 
 // The newest first: they open the template list.
 export const TEMPLATES: Template[] = [
+  { id: 'ribbon', doc: ribbon },
+  { id: 'meridian', doc: meridian },
+  { id: 'mirror', doc: mirror },
+  { id: 'grand-tourer', doc: grandTourer },
+  { id: 'vertex', doc: vertex },
+  { id: 'tifosi', doc: tifosi },
+  { id: 'boxer', doc: boxer },
+  { id: 'overtake', doc: overtake },
+  { id: 'aura', doc: aura },
+  { id: 'halo', doc: halo },
+  { id: 'dual-glass', doc: dualGlass },
   { id: 'giallo', doc: giallo },
   { id: 'map-view', doc: mapView },
   { id: 'lily-pad', doc: lilyPad },

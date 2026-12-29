@@ -303,6 +303,23 @@ describe('geometry and cost', () => {
     );
   });
 
+  it('measures a dial with a needle by its circle against the slanted glass corners', () => {
+    const dial = (x: number) =>
+      createComponent('gauge.arc', {
+        id: 'dial',
+        x,
+        y: 2,
+        width: 700,
+        height: 700,
+        props: { needle: { show: true, length: 1 } },
+      });
+    const inCorner = (x: number) =>
+      reservedZoneOverlaps(themeWith([dial(x)])).some((o) => o.zone.id === 'glass-corner-left');
+    // the corner of its box is behind the glass edge, the circle 9 px clear of it
+    expect(inCorner(150)).toBe(false);
+    expect(inCorner(100)).toBe(true);
+  });
+
   it('checks the display profile zones even when a theme leaves them out', () => {
     const theme = createEmptyTheme({ id: 'z', name: 'Z' });
     const bare = {

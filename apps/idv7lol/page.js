@@ -312,7 +312,10 @@ function stateNow(s) {
   if (!s.showing && !s.trying && s.trip)
     return {
       tone: 'bad',
-      label: 'Turned off: the cluster restarted',
+      label:
+        s.trip.what === 'renderer'
+          ? 'Turned off: the renderer stopped'
+          : 'Turned off: the cluster restarted',
       detail:
         ascii(s.trip.theme) +
         ' was on it. Still dark? Park, lock the car a few minutes. Show works parked.',

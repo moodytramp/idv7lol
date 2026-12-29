@@ -269,6 +269,22 @@ function segmentsIntersect(
   return u > 0 && u < 1 && v > 0 && v < 1;
 }
 
+/** Distance from a point to a polygon's edge, 0 inside it. */
+function distanceToPolygon(p: { x: number; y: number }, poly: { x: number; y: number }[]): number {
+  if (pointInPolygon(p, poly)) return 0;
+  let best = Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i]!;
+    const b = poly[(i + 1) % poly.length]!;
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len)) : 0;
+    best = Math.min(best, Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy));
+  }
+  return best;
+}
+
 /** Does a component's rotated box overlap a reserved zone (rect or polygon)? */
 export function overlapsZone(
   c: Component,
@@ -292,6 +308,16 @@ export function overlapsZone(
     { x: zone.x + zone.width, y: zone.y + zone.height },
     { x: zone.x, y: zone.y + zone.height },
   ];
+  // A dial with a needle paints within its circle, never in the corners of its box.
+  if (c.type === 'gauge.arc' && c.props.needle.show && !c.props.valueText.show) {
+    const p = c.props;
+    const reach =
+      (Math.min(c.width, c.height) / 2) * Math.max(1, p.needle.length) +
+      (p.glow.show ? p.glow.blur : 0);
+    const box = componentBounds(c, absX, absY);
+    const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    if (distanceToPolygon(centre, poly) >= reach) return false;
+  }
   if (corners.some((p) => pointInPolygon(p, poly))) return true;
   if (poly.some((p) => pointInPolygon(p, corners))) return true;
   for (let i = 0; i < corners.length; i++) {

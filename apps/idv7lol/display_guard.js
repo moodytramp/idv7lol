@@ -10,6 +10,7 @@
  *
  * So the first loss within WINDOW_MS of the layout reaching the display turns Show off, which is
  * kept, and what happened is kept too, for the page. Only the driver turns it on again, parked.
+ * A connection to the renderer lost in that time counts the same: it ends a trial ("Try 10 s") too.
  *
  * Node 8: CommonJS, ES2017, builtins only.
  */
@@ -25,7 +26,7 @@ class DisplayGuard {
     this.settings = settings;
   }
 
-  /** The trip that turned the layout off: { theme, at, ms }, or null. */
+  /** The trip that turned the layout off: { theme, at, ms, what }, or null. */
   trip() {
     try {
       const t = JSON.parse(this.settings.get(KEY) || 'null');
@@ -36,23 +37,23 @@ class DisplayGuard {
   }
 
   /**
-   * The display service went away `ms` after the layout last changed on the display. `hold` is
+   * The display service (`what` 'display'), or the connection to the renderer ('renderer'), went away `ms` after the layout last changed on the display. `hold` is
    * vehicle.js hold(): while the car switches on or off the service goes away by itself.
    * Returns whether the layout was turned off.
    */
-  lost(ms, hold, theme, now) {
+  lost(ms, hold, theme, now, what) {
     if (hold || !(ms >= 0 && ms <= WINDOW_MS)) return false;
-    this._turnOff(theme, ms, now);
+    this._turnOff(theme, ms, now, what || 'display');
     return true;
   }
 
   /** The renderer itself keeps the app off (its quarantine event). */
   quarantined(theme, now) {
-    this._turnOff(theme, null, now);
+    this._turnOff(theme, null, now, 'display');
   }
 
-  _turnOff(theme, ms, now) {
-    this.settings.set(KEY, JSON.stringify({ theme: String(theme), at: now, ms }));
+  _turnOff(theme, ms, now, what) {
+    this.settings.set(KEY, JSON.stringify({ theme: String(theme), at: now, ms, what }));
     this.settings.set('show', 'off');
   }
 

@@ -10,8 +10,76 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ## [Unreleased]
 
+### Added
+
+- **Ribbon**, in the style of 1970s dashboards: a wide strip speedometer in miles per hour with tall white
+  numbers on a dark band, a cream face with fanned lines, orange marks at 60, 90 and 120 km/h and orange
+  needles that rise from behind a ribbed metal bar, a kilometre counter, and small fuel and coolant scales
+  at the ends. No rev counter or gear. Amber in Sport, sage in Eco Pro. Its scales are part of the pictures,
+  so they stay in mph and °C. In the Studio's templates; not one of the themes the car app carries (tested
+  locally, not tried on a car).
+- **Meridian**, in the style of electric cars' screens: the map fills the whole display, with the speed on
+  the left, the gear on the right, and one thin line under each for revs and fuel. The clock and outside
+  temperature sit at the top, warnings only when there is one. The map needs the separate map app; without
+  it the background stays plain. In the Studio's templates; not one of the themes the car app carries
+  (tested locally, not tried on a car).
+- **Mirror**, in the style of British grand tourers: two mirrored dials on a metal panel, the speed
+  climbing clockwise from the bottom and the revs the other way, with small screens inside the dials,
+  and fuel, coolant, clock and gear at the sides. Titanium, graphite in Sport, racing green
+  in Eco Pro. Its scales are part of the pictures, so they stay as drawn. In the Studio's templates; not one
+  of the themes the car app carries (tested locally, not tried on a car).
+- **Grand Tourer**, in the style of British sports cars: two large dials in dark green, black and lime in
+  Sport, silver blue in Eco Pro, with champagne rims, the speed and the gear in their hubs and a rev needle
+  that turns anticlockwise. Small fuel and oil temperature dials and the clock between them. Its scales are
+  part of the pictures, so they stay in km/h and °C. In the Studio's templates; not one of the themes the
+  car app carries (tested locally, not tried on a car).
+- **Vertex**, in the style of German performance coupés: two angular open dials, speed left and revs
+  right, whose needles follow the edge, with small fuel and oil gauges beside them. Frames, ticks and
+  numbers are two pictures over plain needles, so it has few layers; its scales stay in km/h and °C.
+  In the Studio's templates; not one of the themes the car app carries (tested locally, not tried on a car).
+- Tifosi's and Boxer's dials have depth: polished rims, sunken brushed faces, a needle shadow and a
+  reflection on the glass, as pictures over the coloured faces. Tifosi's needle tapers to a fine tip, Boxer's
+  are slim blades, both on large plain black caps. Boxer's scales are part of the pictures, so they stay in
+  km/h and °C (tested locally, not tried on a car).
+- **Tifosi**, in the style of Italian sports cars: a big coloured rev counter in the middle (yellow,
+  red in Sport, white in Eco Pro) between two dark rings, the speed on the left and the gear on the
+  right. In the Studio's templates; not one of the themes the car app carries (tested locally, not
+  tried on a car).
+- **Boxer**, in the style of German sports cars: five overlapping round dials (fuel, speed, revs, oil
+  temperature, gear) with the speed also in figures; black, white or yellow faces. In the Studio's
+  templates; not one of the themes the car app carries (tested locally, not tried on a car).
+- **Overtake**, a sporty theme: one big segmented rev dial with a red needle and the speed in its
+  hub, power and boost on the left, a large gear and the oil temperature on the right. From
+  5000 rpm the hub flushes red and says SHIFT. In the Studio's templates; not one of the themes the
+  car app carries (tested locally, not tried on a car).
+- **Aura**, a minimal theme in the style of phone-driven full-width clusters: a speed and a rev ring
+  around a map window on a colour wash, with range and fuel, and warnings (engine hot, oil hot, low
+  fuel) that show only when there is one. The rev ring is centred on the car's own gear display.
+  Night, Sport and Eco palettes, four more colours, a black background. In the Studio's templates;
+  not one of the themes the car app carries (tested locally, not tried on a car).
+- **Halo**, a minimalist theme: a slim glowing rev arc over a large speed, the gear in a small pill,
+  oil, coolant, boost and driving mode as plain text, and the clock, range and outside temperature
+  below. Night, Sport and Eco palettes, four arc colours. In the Studio's templates; not one of the
+  themes the car app carries (tested locally, not tried on a car).
+- **Dual Glass**, a theme in the style of phone-driven full-width clusters: a map window between
+  two large glass dials, with a column of cards at each edge: range, consumption and odometer left,
+  boost, oil and coolant right. The rev dial is centred on the car's own gear display, which covers
+  the gear the theme draws there; a theme option hides the theme's gear. Night,
+  Sport and Eco palettes, four dial colours. In the Studio's templates; not one of the themes the car app carries (tested locally, not tried on a car).
+
 ### Fixed
 
+- Validation: a dial with a needle is measured by its circle against the slanted glass corners, not by
+  the corners of its square box, which reported dials that stay clear of them (tested locally).
+- Car app 0.2.39: a layout goes up at most four pieces at a time. The stages of 0.2.38 went by shader,
+  so all of a theme's texts, 10 to 30 layers in the bundled ones, still went up in one stage. A driver
+  who tried Modern saw its rev bar for about 2 s, then the cluster went black and came back as BMW's.
+  Their app version and log aren't known yet, so that this stage is the cause is a guess. A bundled
+  theme now takes 2 to 4 s to go up (tested locally, not tried on a car).
+- Car app 0.2.39: losing the connection to cluster-render within 10 s of a change on the cluster ends a
+  trial (**Try 10 s**) and turns Show off, as a cluster restart does; the page says "Turned off: the
+  renderer stopped". Before, the layout went to the renderer again as soon as it was back. The
+  renderer's quarantine ends a trial too (tested locally, not tried on a car).
 - Car app 0.2.38: a cluster that restarts with a layout on it no longer gets the layout again at every
   start (issue #30, a G20 M340i: the cluster and the HUD went dark until the app was removed). Its log
   shows the display service going away 2.5 s after the layout reached it, twice, on a start where the

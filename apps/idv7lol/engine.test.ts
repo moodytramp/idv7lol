@@ -192,7 +192,7 @@ describe('a layout put up in stages (issue #30)', () => {
     expect(shadersOf(t).size).toBe(1);
     t.client.emit('target', 'panel', 'shown', 'us', '');
     let before = 1;
-    for (let i = 0; i < 40 && shadersOf(t).size < all; i++) {
+    for (let i = 0; i < 80 && t.client.count('layer') < compiled.pieces.length; i++) {
       t.feed({ 'engine.rpm': 3000, 'vehicle.speed': 80 });
       t.advance(100);
       expect(shadersOf(t).size - before).toBeLessThanOrEqual(1);
@@ -250,6 +250,59 @@ describe('a layout put up in stages (issue #30)', () => {
     expect(t.client.layers.size).toBe(0);
     // unavailable without the layout on it (the car asleep) is no loss
     t.client.emit('target', 'panel', 'unavailable', 'none', 'display service not available');
+    expect(lost).toHaveLength(1);
+  });
+
+  it('makes at most four pieces a stage, also of shaders the display already has', () => {
+    const t = setup({ engine: { stageMs: 250 } });
+    const steps = (ms: number) => {
+      let most = 0;
+      for (let i = 0; i < ms / 100; i++) {
+        const before = t.client.count('layer');
+        t.feed({ 'engine.rpm': 3000 });
+        t.advance(100);
+        most = Math.max(most, t.client.count('layer') - before);
+      }
+      return most;
+    };
+    expect(steps(100)).toBeLessThanOrEqual(4);
+    t.client.emit('target', 'panel', 'shown', 'us', '');
+    expect(steps(8000)).toBeLessThanOrEqual(4);
+    expect(t.client.count('layer')).toBe(compiled.pieces.length);
+    // off and on again: every shader is known now, the pieces still go a few at a time
+    t.state.enabled = false;
+    steps(100);
+    t.state.enabled = true;
+    expect(steps(8000)).toBeLessThanOrEqual(4);
+    expect(t.client.count('layer')).toBe(2 * compiled.pieces.length);
+  });
+
+  it('takes the layout down when the connection to the renderer goes, before it can be sent again', () => {
+    const lost: [number, string][] = [];
+    const state = { off: false };
+    const t = setup({
+      engine: {
+        stageMs: 250,
+        onLoss: (ms: number, what: string) => {
+          lost.push([ms, what]);
+          state.off = true;
+        },
+        enabled: () => !state.off,
+      },
+    });
+    t.feed({ 'engine.rpm': 3000 });
+    t.advance(100);
+    t.client.emit('target', 'panel', 'shown', 'us', '');
+    t.advance(600);
+    t.client.emit('disconnected');
+    expect(lost).toHaveLength(1);
+    expect(lost[0]![0]).toBeLessThan(700);
+    expect(lost[0]![1]).toBe('renderer');
+    t.feed({ 'engine.rpm': 3000 });
+    t.advance(100);
+    expect(t.client.layers.size).toBe(0);
+    // the connection going with nothing up is no loss
+    t.client.emit('disconnected');
     expect(lost).toHaveLength(1);
   });
 

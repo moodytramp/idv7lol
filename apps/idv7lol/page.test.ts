@@ -89,6 +89,10 @@ describe('the app page', () => {
     expect(tripped).toMatchObject({ tone: 'bad', label: 'Turned off: the cluster restarted' });
     expect(tripped.detail).toContain('Modern');
     expect(tripped.detail.length).toBeLessThanOrEqual(140);
+    const stopped = { theme: 'Modern', what: 'renderer' };
+    expect(page.stateOf({ ...base, showing: false, trip: stopped }).label).toBe(
+      'Turned off: the renderer stopped',
+    );
     // the engine has its layers queued, but nothing is connected to draw them
     expect(page.stateOf({ ...base, connected: false })).toMatchObject({
       tone: 'bad',
