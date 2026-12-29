@@ -269,7 +269,8 @@ MGU Store removes it completely. This is experimental software: see
   import pictures, GIFs or short videos and edit them, try it with the simulator, and build. In
   English, Spanish, Russian, Japanese and Simplified Chinese, on the desktop or in the
   [browser](https://www.idv7lol.com/editor/).
-- **Themes to start from.** The newest first: Grand Tourer (two dark green dials with champagne rims,
+- **Themes to start from.** The newest first: Mirror (two mirrored dials on a
+  metal panel, with small screens inside them), Grand Tourer (two dark green dials with champagne rims,
   whose needles sweep towards each other), Vertex (two angular open dials whose red needles
   follow the edge), Tifosi (a big yellow rev counter, red
   in Sport, between two dark rings), Boxer (five overlapping round dials), Overtake (a race dial with power,
