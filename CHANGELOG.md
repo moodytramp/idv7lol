@@ -12,6 +12,11 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Ribbon**, in the style of 1970s dashboards: a wide strip speedometer with tall white numbers on a dark
+  band, a cream face with fanned lines and orange needles that rise from behind a ribbed metal bar, a
+  kilometre counter, and small fuel and coolant scales at the ends. No rev counter or gear. Amber in Sport,
+  sage in Eco Pro. Its scales are part of the pictures, so they stay in km/h and °C. In the Studio's
+  templates; not one of the themes the car app carries (tested locally, not tried on a car).
 - **Meridian**, in the style of electric cars' screens: the map fills the whole display, with the speed on
   the left, the gear on the right, and one thin line under each for revs and fuel. The clock and outside
   temperature sit at the top, warnings only when there is one. The map needs the separate map app; without

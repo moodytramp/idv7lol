@@ -269,7 +269,8 @@ MGU Store removes it completely. This is experimental software: see
   import pictures, GIFs or short videos and edit them, try it with the simulator, and build. In
   English, Spanish, Russian, Japanese and Simplified Chinese, on the desktop or in the
   [browser](https://www.idv7lol.com/editor/).
-- **Themes to start from.** The newest first: Meridian (a full-screen map with the
+- **Themes to start from.** The newest first: Ribbon (a wide 1970s strip speedometer
+  with a cream face and orange needles), Meridian (a full-screen map with the
   speed, the gear and two thin lines for revs and fuel over it), Mirror (two mirrored dials on a
   metal panel, with small screens inside them), Grand Tourer (two dark green dials with champagne rims,
   whose needles sweep towards each other), Vertex (two angular open dials whose red needles
