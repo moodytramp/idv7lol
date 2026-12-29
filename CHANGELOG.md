@@ -12,6 +12,11 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Meridian**, in the style of electric cars' screens: the map fills the whole display, with the speed on
+  the left, the gear on the right, and one thin line under each for revs and fuel. The clock and outside
+  temperature sit at the top, warnings only when there is one. The map needs the separate map app; without
+  it the background stays plain. In the Studio's templates; not one of the themes the car app carries
+  (tested locally, not tried on a car).
 - **Mirror**, in the style of British grand tourers: two mirrored dials on a metal panel, the speed
   climbing clockwise from the bottom and the revs the other way, with small screens inside the dials,
   and fuel, coolant, clock and gear at the sides. Titanium, graphite in Sport, racing green
