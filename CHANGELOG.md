@@ -12,9 +12,9 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
-- **Mirror**, in the style of British grand tourers: two mirrored dials on an arched metal panel, the speed
-  climbing clockwise from the bottom and the revs the other way, with small screens inside the dials, an
-  inner mph scale, and fuel, coolant, clock and gear at the sides. Titanium, graphite in Sport, racing green
+- **Mirror**, in the style of British grand tourers: two mirrored dials on a metal panel, the speed
+  climbing clockwise from the bottom and the revs the other way, with small screens inside the dials,
+  and fuel, coolant, clock and gear at the sides. Titanium, graphite in Sport, racing green
   in Eco Pro. Its scales are part of the pictures, so they stay as drawn. In the Studio's templates; not one
   of the themes the car app carries (tested locally, not tried on a car).
 - **Grand Tourer**, in the style of British sports cars: two large dials in dark green, black and lime in
