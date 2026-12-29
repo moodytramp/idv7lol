@@ -12,6 +12,11 @@ PC preview), **compiled** (artifacts built), **published** (on GitHub), **tested
 
 ### Added
 
+- **Grand Tourer**, in the style of British sports cars: two large dials in dark green, black and lime in
+  Sport, silver blue in Eco Pro, with champagne rims, the speed and the gear in their hubs and a rev needle
+  that turns anticlockwise. Small fuel and oil temperature dials and the clock between them. Its scales are
+  part of the pictures, so they stay in km/h and °C. In the Studio's templates; not one of the themes the
+  car app carries (tested locally, not tried on a car).
 - **Vertex**, in the style of German performance coupés: two angular open dials, speed left and revs
   right, whose needles follow the edge, with small fuel and oil gauges beside them. Frames, ticks and
   numbers are two pictures over plain needles, so it has few layers; its scales stay in km/h and °C.

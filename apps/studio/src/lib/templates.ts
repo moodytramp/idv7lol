@@ -10,6 +10,7 @@ import lilyPad from '../../../../themes/lily-pad/theme.json';
 import neonDrive from '../../../../themes/neon-drive/theme.json';
 import mapView from '../../../../themes/map-view/theme.json';
 import dualGlass from '../../../../themes/dual-glass/theme.json';
+import grandTourer from '../../../../themes/grand-tourer/theme.json';
 import vertex from '../../../../themes/vertex/theme.json';
 import tifosi from '../../../../themes/tifosi/theme.json';
 import boxer from '../../../../themes/boxer/theme.json';
@@ -49,6 +50,7 @@ function template(id: string, doc: unknown): Template | null {
 
 // The newest first: they open the template list.
 export const TEMPLATES: Template[] = [
+  { id: 'grand-tourer', doc: grandTourer },
   { id: 'vertex', doc: vertex },
   { id: 'tifosi', doc: tifosi },
   { id: 'boxer', doc: boxer },
